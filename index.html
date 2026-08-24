@@ -4,457 +4,1084 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Mimoza Davetiye | Dijital Davetiye</title>
-<meta name="description" content="Mimoza Davetiye ile özel günleriniz için zarif dijital davetiyeler oluşturun.">
-
+<meta name="description" content="Zarif, modern ve hareketli dijital davetiye şablonları.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --cream:#fbf8f1;
- --cream2:#f3eee3;
- --white:#fff;
- --gold:#d9ad45;
- --gold2:#bd8b26;
- --green:#71805d;
- --dark:#302f28;
+ --bg:#f8f6f1;
+ --paper:#fffdf9;
+ --ink:#292821;
  --muted:#77736a;
- --line:#e8e1d4;
- --shadow:0 18px 50px rgba(48,47,40,.10);
+ --line:#e7e0d5;
+ --gold:#b89452;
+ --sage:#78866d;
+ --rose:#b98280;
+ --lav:#8d829c;
+ --blue:#6e8990;
+ --shadow:0 20px 60px rgba(40,35,28,.10);
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
+
 html{scroll-behavior:smooth}
+
 body{
- font-family:Arial,Helvetica,sans-serif;
- background:var(--cream);
- color:var(--dark);
- overflow-x:hidden;
+ font-family:"DM Sans",Arial,sans-serif;
+ background:var(--bg);
+ color:var(--ink);
+ overflow-x:hidden
 }
+
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 
 header{
  position:fixed;
- top:0;left:0;right:0;
+ top:0;
+ left:0;
+ right:0;
  z-index:100;
- background:rgba(251,248,241,.92);
- backdrop-filter:blur(16px);
- border-bottom:1px solid rgba(232,225,212,.8);
+ background:rgba(248,246,241,.86);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid rgba(231,224,213,.8)
 }
+
 .nav{
  max-width:1240px;
- height:78px;
+ height:76px;
  margin:auto;
- padding:0 24px;
+ padding:0 22px;
  display:flex;
  align-items:center;
- justify-content:space-between;
+ justify-content:space-between
 }
+
 .logo{
- font-family:Georgia,serif;
- font-size:27px;
- font-weight:bold;
+ font-family:"Cormorant Garamond",serif;
+ font-size:31px;
+ font-weight:600
 }
-.logo span{color:var(--gold2)}
-.navlinks{display:flex;gap:30px;list-style:none}
-.navlinks a{font-size:14px;color:#5c584f}
-.nav-actions{display:flex;gap:10px}
+
+.logo span{color:var(--gold)}
+
+.navlinks{
+ display:flex;
+ gap:27px;
+ list-style:none
+}
+
+.navlinks a{
+ font-size:13px;
+ color:#5f5b53
+}
+
+.nav-actions{
+ display:flex;
+ gap:9px
+}
+
 .btn{
  border:0;
- border-radius:30px;
- padding:13px 22px;
- transition:.25s;
+ border-radius:999px;
+ padding:13px 21px;
+ transition:.25s
 }
-.btn-dark{background:var(--dark);color:white}
-.btn-gold{background:var(--gold);color:white}
-.btn-outline{background:transparent;border:1px solid var(--line)}
-.mobile-btn{display:none;background:none;border:0;font-size:25px}
+
+.btn:hover{transform:translateY(-2px)}
+
+.btn-dark{
+ background:var(--ink);
+ color:#fff
+}
+
+.btn-gold{
+ background:var(--gold);
+ color:#fff
+}
+
+.btn-outline{
+ background:transparent;
+ border:1px solid var(--line)
+}
+
+.mobile-btn{
+ display:none;
+ border:0;
+ background:none;
+ font-size:25px
+}
 
 .hero{
  min-height:790px;
- padding:145px 24px 80px;
+ padding:145px 22px 85px;
  position:relative;
  overflow:hidden;
  background:
- radial-gradient(circle at 82% 22%,rgba(217,173,69,.14),transparent 24%),
- linear-gradient(135deg,#fbf8f1,#f2ecdf);
+ radial-gradient(circle at 12% 22%,rgba(185,130,128,.10),transparent 25%),
+ radial-gradient(circle at 88% 18%,rgba(184,148,82,.14),transparent 24%),
+ linear-gradient(135deg,#fbfaf6,#eee9df)
 }
+
+.hero:before,
+.hero:after{
+ content:"";
+ position:absolute;
+ border-radius:50%;
+ filter:blur(1px);
+ opacity:.45;
+ animation:float 9s ease-in-out infinite
+}
+
+.hero:before{
+ width:260px;
+ height:260px;
+ right:-70px;
+ bottom:30px;
+ background:radial-gradient(circle,rgba(120,134,109,.16),transparent 65%)
+}
+
+.hero:after{
+ width:220px;
+ height:220px;
+ left:-70px;
+ bottom:90px;
+ background:radial-gradient(circle,rgba(185,130,128,.13),transparent 65%);
+ animation-delay:-3s
+}
+
+@keyframes float{
+ 50%{transform:translate(12px,-18px) scale(1.04)}
+}
+
 .hero-content{
  max-width:1240px;
  margin:auto;
- position:relative;
- z-index:2;
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:60px;
+ gap:65px;
  align-items:center;
+ position:relative;
+ z-index:2
 }
+
 .eyebrow{
- color:var(--gold2);
+ color:var(--gold);
  text-transform:uppercase;
  letter-spacing:4px;
- font-size:11px;
- font-weight:bold;
- margin-bottom:17px;
+ font-size:10px;
+ font-weight:600;
+ margin-bottom:15px
 }
+
 .hero h1{
- font-family:Georgia,serif;
- font-size:67px;
- line-height:1.03;
- font-weight:normal;
- letter-spacing:-2px;
+ font-family:"Cormorant Garamond",serif;
+ font-size:74px;
+ line-height:.94;
+ font-weight:500;
+ letter-spacing:-2px
 }
-.hero h1 em{color:var(--green);font-style:italic}
+
+.hero h1 em{
+ font-style:italic;
+ color:var(--sage)
+}
+
 .hero-text{
+ max-width:580px;
  color:var(--muted);
- font-size:18px;
- line-height:1.75;
- max-width:570px;
- margin:25px 0 31px;
+ font-size:17px;
+ line-height:1.8;
+ margin:25px 0 30px
 }
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-.hero-mini{margin-top:20px;color:#8b867b;font-size:12px}
-.hero-card{
- width:390px;height:520px;margin:auto;
+
+.hero-actions{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap
+}
+
+.hero-mini{
+ margin-top:18px;
+ color:#8a857c;
+ font-size:11px
+}
+
+.hero-stage{
+ height:525px;
+ display:grid;
+ place-items:center;
+ position:relative
+}
+
+.hero-envelope{
+ width:360px;
+ height:260px;
  position:relative;
- display:flex;align-items:center;justify-content:center;
- background:linear-gradient(150deg,#f0dc93,#fffdf5 46%,#dfe5d2);
- border-radius:200px 200px 18px 18px;
- box-shadow:0 40px 80px rgba(55,47,29,.18);
+ filter:drop-shadow(0 30px 35px rgba(50,40,30,.15));
+ animation:envelopeFloat 5s ease-in-out infinite
 }
-.hero-card:before{
- content:"";
+
+@keyframes envelopeFloat{
+ 50%{transform:translateY(-9px) rotate(.5deg)}
+}
+
+.env-back{
  position:absolute;
- width:305px;height:425px;
- border:1px solid rgba(189,139,38,.45);
- border-radius:170px 170px 12px 12px;
+ inset:0;
+ background:#f2eadc;
+ border-radius:10px;
+ box-shadow:inset 0 0 0 1px rgba(80,60,40,.08)
 }
-.card-content{position:relative;text-align:center;z-index:2}
-.card-content small{letter-spacing:4px;font-size:9px;color:#7c6b42}
-.card-content h2{
- font-family:Georgia,serif;
- font-size:45px;
- font-weight:normal;
- line-height:1.1;
- margin:18px 0;
+
+.env-flap{
+ position:absolute;
+ left:0;
+ right:0;
+ top:0;
+ height:150px;
+ background:#e7dbc7;
+ clip-path:polygon(0 0,100% 0,50% 100%);
+ transform-origin:top;
+ animation:flap 4s ease-in-out infinite
 }
-.card-content p{font-size:11px;color:#766f61}
 
-.section{padding:95px 24px}
-.container{max-width:1240px;margin:auto}
-.heading{text-align:center;max-width:700px;margin:0 auto 48px}
-.heading h2{font-family:Georgia,serif;font-weight:normal;font-size:43px;margin-bottom:13px}
-.heading p{color:var(--muted);line-height:1.7}
+@keyframes flap{
+ 0%,65%,100%{transform:rotateX(0)}
+ 78%,90%{transform:rotateX(8deg)}
+}
 
-.categories{background:white}
+.env-letter{
+ position:absolute;
+ width:265px;
+ height:180px;
+ background:#fffdf8;
+ left:48px;
+ top:35px;
+ border-radius:4px;
+ display:grid;
+ place-items:center;
+ text-align:center;
+ box-shadow:0 8px 22px rgba(50,40,30,.08)
+}
+
+.env-letter small{
+ font-size:8px;
+ letter-spacing:3px;
+ color:var(--gold)
+}
+
+.env-letter strong{
+ font-family:"Cormorant Garamond",serif;
+ font-size:31px;
+ font-weight:500
+}
+
+.flower{
+ position:absolute;
+ font-size:58px;
+ opacity:.9;
+ animation:sway 6s ease-in-out infinite
+}
+
+.flower.f1{
+ left:7%;
+ top:10%;
+ animation-delay:-1s
+}
+
+.flower.f2{
+ right:7%;
+ bottom:7%;
+ font-size:44px;
+ animation-delay:-3s
+}
+
+@keyframes sway{
+ 50%{transform:rotate(8deg) translateY(-8px)}
+}
+
+.section{
+ padding:92px 22px
+}
+
+.container{
+ max-width:1240px;
+ margin:auto
+}
+
+.heading{
+ text-align:center;
+ max-width:720px;
+ margin:0 auto 42px
+}
+
+.heading h2{
+ font-family:"Cormorant Garamond",serif;
+ font-size:48px;
+ font-weight:500;
+ line-height:1.05;
+ margin-bottom:12px
+}
+
+.heading p{
+ color:var(--muted);
+ line-height:1.7
+}
+
+.categories{
+ background:#fff
+}
+
 .category-grid{
  display:grid;
  grid-template-columns:repeat(6,1fr);
- gap:13px;
+ gap:12px
 }
+
 .category{
- background:var(--cream);
+ background:var(--bg);
  border:1px solid var(--line);
  border-radius:18px;
- padding:25px 10px;
+ padding:23px 8px;
  text-align:center;
- transition:.25s;
+ transition:.25s
 }
-.category:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-.category-icon{font-size:29px;margin-bottom:11px}
 
-.templates{background:var(--cream)}
-.filter{
- display:flex;justify-content:center;gap:9px;
- flex-wrap:wrap;margin-bottom:30px;
+.category:hover{
+ transform:translateY(-4px);
+ box-shadow:var(--shadow)
 }
+
+.category-icon{
+ font-size:27px;
+ margin-bottom:9px
+}
+
+.category strong{
+ font-size:12px
+}
+
+.templates{
+ background:var(--bg)
+}
+
+.filter{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-bottom:28px
+}
+
 .filter button{
  border:1px solid var(--line);
- background:white;
- color:#625e55;
- border-radius:30px;
- padding:9px 17px;
- font-size:12px;
+ background:#fff;
+ border-radius:999px;
+ padding:9px 15px;
+ font-size:11px;
+ color:#625e55
 }
-.filter button.active{background:var(--dark);color:white}
+
+.filter button.active{
+ background:var(--ink);
+ color:#fff
+}
 
 .template-grid{
  display:grid;
  grid-template-columns:repeat(3,1fr);
- gap:24px;
+ gap:22px
 }
+
 .template{
- background:white;
+ background:#fff;
  border:1px solid var(--line);
  border-radius:22px;
  overflow:hidden;
- box-shadow:0 8px 25px rgba(48,47,40,.04);
- transition:.3s;
+ box-shadow:0 8px 28px rgba(48,47,40,.045);
+ transition:.3s
 }
-.template:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+
+.template:hover{
+ transform:translateY(-7px);
+ box-shadow:var(--shadow)
+}
+
 .preview{
- height:360px;
- display:flex;
- justify-content:center;
- align-items:center;
+ height:365px;
+ position:relative;
  overflow:hidden;
+ display:grid;
+ place-items:center
 }
-.preview.one{background:linear-gradient(145deg,#f3e2a6,#fffdf5)}
-.preview.two{background:linear-gradient(145deg,#dfe6d5,#f9f6ed)}
-.preview.three{background:linear-gradient(145deg,#eadbd0,#fff8f3)}
-.preview.four{background:linear-gradient(145deg,#ded5e6,#fbf8ff)}
-.preview.five{background:linear-gradient(145deg,#dce9e8,#f8fcfb)}
-.preview.six{background:linear-gradient(145deg,#f0d8c6,#fff8f1)}
+
+.p1{background:linear-gradient(145deg,#f3e4aa,#fffdf7)}
+.p2{background:linear-gradient(145deg,#dce5d5,#faf8f0)}
+.p3{background:linear-gradient(145deg,#ead8d2,#fff8f5)}
+.p4{background:linear-gradient(145deg,#e0d7e8,#fbf9ff)}
+.p5{background:linear-gradient(145deg,#d7e8e7,#f8fcfb)}
+.p6{background:linear-gradient(145deg,#efd6c2,#fff9f3)}
+.p7{background:linear-gradient(145deg,#ded4c4,#fdfaf3)}
+.p8{background:linear-gradient(145deg,#ece5ee,#fffaff)}
+.p9{background:linear-gradient(145deg,#d8e2d2,#f9fbf7)}
+.p10{background:linear-gradient(145deg,#ead7b7,#fffaf0)}
+.p11{background:linear-gradient(145deg,#d9e0e7,#f8fbff)}
+.p12{background:linear-gradient(145deg,#e7d2d4,#fff8f8)}
+
+.preview .petal{
+ position:absolute;
+ font-size:48px;
+ animation:petal 7s linear infinite;
+ opacity:.62
+}
+
+.preview .petal:nth-child(2){
+ animation-delay:-2s;
+ left:12%;
+ top:18%
+}
+
+.preview .petal:nth-child(3){
+ animation-delay:-5s;
+ right:10%;
+ bottom:14%;
+ font-size:36px
+}
+
+@keyframes petal{
+ 0%{transform:translateY(15px) rotate(0);opacity:.15}
+ 50%{opacity:.75}
+ 100%{transform:translateY(-35px) rotate(25deg);opacity:.15}
+}
+
 .mini-card{
- width:185px;height:255px;
- background:rgba(255,255,255,.82);
- border-radius:100px 100px 8px 8px;
- box-shadow:0 20px 40px rgba(40,30,20,.14);
- display:flex;align-items:center;justify-content:center;
- text-align:center;position:relative;
+ width:190px;
+ height:270px;
+ background:rgba(255,255,255,.86);
+ border-radius:110px 110px 8px 8px;
+ box-shadow:0 20px 45px rgba(40,30,20,.15);
+ display:grid;
+ place-items:center;
+ text-align:center;
+ position:relative;
+ z-index:2
 }
+
 .mini-card:after{
- content:"";position:absolute;inset:12px;
- border:1px solid rgba(189,139,38,.35);
- border-radius:90px 90px 5px 5px;
+ content:"";
+ position:absolute;
+ inset:12px;
+ border:1px solid rgba(184,148,82,.42);
+ border-radius:98px 98px 5px 5px
 }
-.mini-card-content{position:relative;z-index:2}
-.mini-card small{
- display:block;font-size:7px;letter-spacing:3px;color:#9b7c35
+
+.mini-content{
+ position:relative;
+ z-index:3;
+ padding:10px
 }
-.mini-card strong{
- display:block;font-family:Georgia,serif;font-weight:normal;
- font-size:25px;margin:12px 0
+
+.mini-content small{
+ display:block;
+ font-size:7px;
+ letter-spacing:3px;
+ color:#927335
 }
-.mini-card span{font-size:8px;color:#777268}
-.info{padding:20px}
-.info-top{display:flex;justify-content:space-between}
-.info h3{font-family:Georgia,serif;font-size:22px;font-weight:normal}
-.info .tag{font-size:10px;color:var(--green)}
-.info p{font-size:12px;color:#858076;margin:8px 0 17px}
+
+.mini-content strong{
+ display:block;
+ font-family:"Cormorant Garamond",serif;
+ font-size:28px;
+ font-weight:500;
+ line-height:.95;
+ margin:14px 0
+}
+
+.mini-content span{
+ font-size:8px;
+ color:#777268
+}
+
+.info{
+ padding:18px
+}
+
+.info-top{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ align-items:center
+}
+
+.info h3{
+ font-family:"Cormorant Garamond",serif;
+ font-size:23px;
+ font-weight:600
+}
+
+.tag{
+ font-size:9px;
+ color:var(--sage);
+ letter-spacing:1px
+}
+
+.info p{
+ font-size:11px;
+ color:#858076;
+ margin:7px 0 15px
+}
+
 .use{
- width:100%;padding:11px;border:0;border-radius:25px;
- background:var(--dark);color:white;font-size:12px;
+ width:100%;
+ padding:11px;
+ border:0;
+ border-radius:25px;
+ background:var(--ink);
+ color:#fff;
+ font-size:11px
 }
 
-.feature-section{background:var(--dark);color:white}
-.feature-section .heading p{color:#c7c2b8}
-.feature-section .eyebrow{color:#e0bd65}
+.badge-motion{
+ position:absolute;
+ left:12px;
+ top:12px;
+ background:rgba(255,255,255,.75);
+ backdrop-filter:blur(8px);
+ padding:6px 9px;
+ border-radius:999px;
+ font-size:8px;
+ letter-spacing:1px;
+ color:#6b665d;
+ z-index:4
+}
+
+.feature-section{
+ background:#282721;
+ color:#fff
+}
+
+.feature-section .heading p{
+ color:#c6c1b7
+}
+
+.feature-section .eyebrow{
+ color:#d9b86d
+}
+
 .features{
- display:grid;grid-template-columns:repeat(4,1fr);gap:16px
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:14px
 }
-.feature{
- border:1px solid rgba(255,255,255,.12);
- background:rgba(255,255,255,.045);
- border-radius:20px;padding:28px 22px;
-}
-.feature-icon{font-size:29px;margin-bottom:16px}
-.feature h3{font-size:16px;margin-bottom:9px}
-.feature p{font-size:12px;color:#c6c0b6;line-height:1.7}
 
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.feature{
+ border:1px solid rgba(255,255,255,.11);
+ background:rgba(255,255,255,.045);
+ border-radius:19px;
+ padding:25px 20px
+}
+
+.feature-icon{
+ font-size:27px;
+ margin-bottom:14px
+}
+
+.feature h3{
+ font-size:15px;
+ margin-bottom:8px
+}
+
+.feature p{
+ font-size:11px;
+ color:#c6c1b7;
+ line-height:1.7
+}
+
+.steps{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px
+}
+
 .step{
- text-align:center;padding:30px;
+ text-align:center;
+ padding:28px;
  border:1px solid var(--line);
- background:white;border-radius:20px;
+ background:#fff;
+ border-radius:20px
 }
+
 .step-number{
- width:44px;height:44px;margin:0 auto 18px;
- display:grid;place-items:center;border-radius:50%;
- background:#f0dfaa;color:#806222;font-weight:bold;
+ width:42px;
+ height:42px;
+ margin:0 auto 16px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ background:#eee1bf;
+ color:#806222;
+ font-weight:600
 }
-.step h3{font-family:Georgia,serif;font-size:21px;margin-bottom:9px}
-.step p{font-size:13px;color:var(--muted);line-height:1.6}
+
+.step h3{
+ font-family:"Cormorant Garamond",serif;
+ font-size:23px;
+ margin-bottom:8px
+}
+
+.step p{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.6
+}
 
 .cta{
  background:linear-gradient(135deg,#eee2c4,#faf8f1);
- text-align:center;padding:100px 24px;
+ text-align:center;
+ padding:95px 22px
 }
+
 .cta h2{
- font-family:Georgia,serif;font-weight:normal;
- font-size:47px;max-width:750px;margin:0 auto 16px;
+ font-family:"Cormorant Garamond",serif;
+ font-size:51px;
+ font-weight:500;
+ max-width:760px;
+ margin:0 auto 14px
 }
-.cta p{color:var(--muted);margin-bottom:27px}
+
+.cta p{
+ color:var(--muted);
+ margin-bottom:25px
+}
 
 footer{
- background:#24231e;color:#c6c1b7;padding:55px 24px 25px;
+ background:#24231e;
+ color:#c6c1b7;
+ padding:50px 22px 23px
 }
+
 .footer{
- max-width:1240px;margin:auto;
- display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;
+ max-width:1240px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:55px
 }
-.footer h3{color:white;font-family:Georgia,serif;font-size:27px;margin-bottom:13px}
-.footer h3 span{color:#d9ad45}
-.footer p,.footer a{color:#a9a49a;font-size:12px;line-height:1.8}
-.footer h4{color:white;margin-bottom:12px}
-.footer a{display:block;margin-bottom:5px}
+
+.footer h3{
+ color:#fff;
+ font-family:"Cormorant Garamond",serif;
+ font-size:29px;
+ margin-bottom:10px
+}
+
+.footer h3 span{
+ color:#d9ad45
+}
+
+.footer p,
+.footer a{
+ color:#a9a49a;
+ font-size:11px;
+ line-height:1.8
+}
+
+.footer h4{
+ color:#fff;
+ margin-bottom:10px;
+ font-size:12px
+}
+
+.footer a{
+ display:block;
+ margin-bottom:5px
+}
+
 .copy{
- max-width:1240px;margin:40px auto 0;padding-top:18px;
- border-top:1px solid rgba(255,255,255,.09);font-size:11px;
+ max-width:1240px;
+ margin:35px auto 0;
+ padding-top:16px;
+ border-top:1px solid rgba(255,255,255,.09);
+ font-size:10px
 }
 
 .modal{
- position:fixed;inset:0;z-index:1000;
- display:none;align-items:center;justify-content:center;
- padding:20px;background:rgba(20,19,15,.68);
- backdrop-filter:blur(9px);
-}
-.modal.show{display:flex}
-.modal-box{
- width:100%;max-width:850px;max-height:92vh;overflow:auto;
- background:#fffdf9;border-radius:25px;padding:30px;
- position:relative;
-}
-.close{
- position:absolute;right:17px;top:17px;
- width:36px;height:36px;border:0;border-radius:50%;
- background:#eee9df;font-size:20px;
-}
-.modal-title{font-family:Georgia,serif;font-size:31px;font-weight:normal}
-.modal-sub{font-size:13px;color:var(--muted);margin:7px 0 25px}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field.full{grid-column:1/-1}
-.field label{
- display:block;font-size:11px;font-weight:bold;
- color:#625e56;margin-bottom:6px;
-}
-.field input,.field textarea,.field select{
- width:100%;padding:13px;border:1px solid var(--line);
- border-radius:12px;background:white;outline:0;
-}
-.field textarea{min-height:100px;resize:vertical}
-.form-actions{
- grid-column:1/-1;display:flex;justify-content:flex-end;margin-top:5px
-}
-.form-message{
- grid-column:1/-1;display:none;
- background:#edf3e7;color:#526146;
- padding:14px;border-radius:12px;font-size:12px;
-}
-.form-message.show{display:block}
-
-.invitation-page{
+ position:fixed;
+ inset:0;
+ z-index:1000;
  display:none;
- min-height:100vh;
- background:linear-gradient(135deg,#fbf8f1,#f0eadc);
- padding:40px 18px;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ background:rgba(20,19,15,.68);
+ backdrop-filter:blur(9px)
 }
-.invitation-wrap{
- max-width:720px;
- margin:auto;
- background:white;
- border-radius:30px;
- overflow:hidden;
- box-shadow:0 20px 70px rgba(48,47,40,.15);
+
+.modal.show{
+ display:flex
 }
-.invitation-top{
- padding:75px 25px;
- text-align:center;
- background:linear-gradient(145deg,#f3e2a6,#fffdf5);
+
+.modal-box{
+ width:100%;
+ max-width:860px;
+ max-height:92vh;
+ overflow:auto;
+ background:#fffdf9;
+ border-radius:25px;
+ padding:28px;
+ position:relative
 }
-.invitation-top .small{
- font-size:11px;letter-spacing:5px;color:#8b7132;
+
+.close{
+ position:absolute;
+ right:15px;
+ top:15px;
+ width:35px;
+ height:35px;
+ border:0;
+ border-radius:50%;
+ background:#eee9df;
+ font-size:20px
 }
-.invitation-top h1{
- font-family:Georgia,serif;
- font-size:55px;font-weight:normal;
- margin:25px 0;
+
+.modal-title{
+ font-family:"Cormorant Garamond",serif;
+ font-size:32px;
+ font-weight:500
 }
-.invitation-top p{color:#716b5f}
-.invitation-body{padding:35px 25px}
-.invitation-info{
+
+.modal-sub{
+ font-size:12px;
+ color:var(--muted);
+ margin:6px 0 23px
+}
+
+.form{
  display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:15px;
+ grid-template-columns:1fr 1fr;
+ gap:13px
 }
-.inv-info{
- padding:20px;
- background:var(--cream);
- border-radius:18px;
+
+.field.full{
+ grid-column:1/-1
 }
-.inv-info small{
- display:block;color:var(--gold2);
- font-size:10px;text-transform:uppercase;
- margin-bottom:7px;
+
+.field label{
+ display:block;
+ font-size:10px;
+ font-weight:600;
+ color:#625e56;
+ margin-bottom:6px
 }
-.inv-info strong{font-size:14px}
-.inv-message{
- margin-top:20px;
- padding:25px;
- background:#faf7ef;
- border-radius:18px;
- line-height:1.8;
- text-align:center;
- color:#615d54;
-}
-.rsvp{
- margin-top:25px;
- padding:25px;
+
+.field input,
+.field textarea,
+.field select{
+ width:100%;
+ padding:12px;
  border:1px solid var(--line);
- border-radius:20px;
+ border-radius:11px;
+ background:#fff;
+ outline:0
 }
-.rsvp h2{
- font-family:Georgia,serif;
- font-weight:normal;
- margin-bottom:15px;
+
+.field textarea{
+ min-height:95px;
+ resize:vertical
 }
-.rsvp input,.rsvp select{
- width:100%;padding:12px;margin-bottom:10px;
- border:1px solid var(--line);border-radius:10px;
+
+.form-actions{
+ grid-column:1/-1;
+ display:flex;
+ justify-content:flex-end
 }
-.share{
- display:flex;gap:10px;justify-content:center;
- flex-wrap:wrap;margin-top:25px;
+
+.form-message{
+ grid-column:1/-1;
+ display:none;
+ background:#edf3e7;
+ color:#526146;
+ padding:13px;
+ border-radius:12px;
+ font-size:11px
+}
+
+.form-message.show{
+ display:block
 }
 
 .loading{
- position:fixed;inset:0;z-index:3000;
- background:rgba(251,248,241,.95);
- display:none;align-items:center;justify-content:center;
- flex-direction:column;gap:15px;
+ position:fixed;
+ inset:0;
+ z-index:2000;
+ display:none;
+ place-items:center;
+ background:rgba(255,255,255,.75);
+ backdrop-filter:blur(6px)
 }
-.loading.show{display:flex}
-.spinner{
- width:40px;height:40px;border:4px solid #e7dfcf;
- border-top-color:var(--gold2);
+
+.loading.show{
+ display:grid
+}
+
+.loader{
+ width:42px;
+ height:42px;
+ border:3px solid #e7e0d5;
+ border-top-color:var(--gold);
  border-radius:50%;
- animation:spin 1s linear infinite;
+ animation:spin 1s linear infinite
 }
-@keyframes spin{to{transform:rotate(360deg)}}
+
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+
+.toast{
+ position:fixed;
+ left:50%;
+ bottom:25px;
+ transform:translate(-50%,30px);
+ background:#292821;
+ color:#fff;
+ padding:12px 18px;
+ border-radius:999px;
+ font-size:11px;
+ opacity:0;
+ pointer-events:none;
+ transition:.3s;
+ z-index:3000
+}
+
+.toast.show{
+ opacity:1;
+ transform:translate(-50%,0)
+}
+
+#invitationPage{
+ display:none;
+ min-height:100vh;
+ background:#fbf8f1
+}
+
+.invitation-top{
+ min-height:440px;
+ padding:105px 22px 55px;
+ text-align:center;
+ display:grid;
+ place-items:center;
+ position:relative;
+ overflow:hidden
+}
+
+.invitation-top:before{
+ content:"🌸";
+ position:absolute;
+ left:8%;
+ top:20%;
+ font-size:80px;
+ opacity:.22;
+ animation:sway 6s ease-in-out infinite
+}
+
+.invitation-top:after{
+ content:"🌿";
+ position:absolute;
+ right:8%;
+ bottom:18%;
+ font-size:70px;
+ opacity:.22;
+ animation:sway 7s ease-in-out infinite
+}
+
+.invitation-content{
+ position:relative;
+ z-index:2
+}
+
+.invitation-top small{
+ display:block;
+ letter-spacing:5px;
+ font-size:10px;
+ color:#766c5e;
+ text-transform:uppercase;
+ margin-bottom:18px
+}
+
+.invitation-top h1{
+ font-family:"Cormorant Garamond",serif;
+ font-size:68px;
+ font-weight:500;
+ line-height:.95
+}
+
+.invitation-top .sub{
+ margin-top:18px;
+ color:#756f66;
+ font-size:12px
+}
+
+.invitation-body{
+ max-width:900px;
+ margin:auto;
+ padding:30px 25px 90px
+}
+
+.invitation-message{
+ text-align:center;
+ font-family:"Cormorant Garamond",serif;
+ font-size:25px;
+ line-height:1.5;
+ color:#555046;
+ max-width:650px;
+ margin:0 auto 38px
+}
+
+.invitation-info{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px
+}
+
+.inv-info{
+ padding:18px;
+ background:var(--bg);
+ border-radius:16px
+}
+
+.inv-info small{
+ display:block;
+ color:var(--gold);
+ font-size:9px;
+ text-transform:uppercase;
+ margin-bottom:6px;
+ letter-spacing:1px
+}
+
+.inv-info strong{
+ font-size:13px
+}
+
+.rsvp{
+ margin-top:20px;
+ background:#fff;
+ border:1px solid var(--line);
+ border-radius:22px;
+ padding:25px
+}
+
+.rsvp h2{
+ font-family:"Cormorant Garamond",serif;
+ font-size:30px;
+ font-weight:500;
+ margin-bottom:15px
+}
+
+.rsvp-row{
+ display:grid;
+ grid-template-columns:1fr 1fr 120px;
+ gap:10px
+}
+
+.rsvp input,
+.rsvp select{
+ width:100%;
+ padding:12px;
+ border:1px solid var(--line);
+ border-radius:10px;
+ background:#fff
+}
+
+.rsvp-message{
+ display:none;
+ margin-top:12px;
+ padding:12px;
+ border-radius:10px;
+ background:#edf3e7;
+ color:#526146;
+ font-size:11px
+}
+
+.rsvp-message.show{
+ display:block
+}
+
+.invitation-actions{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:25px
+}
 
 @media(max-width:950px){
  .navlinks{display:none}
  .mobile-btn{display:block}
  .nav-actions .btn-outline{display:none}
- .hero-content{grid-template-columns:1fr;text-align:center}
- .hero-text{margin-left:auto;margin-right:auto}
- .hero-actions{justify-content:center}
- .hero-card{width:330px;height:450px}
+ .hero-content{
+  grid-template-columns:1fr;
+  text-align:center
+ }
+ .hero-text{
+  margin-left:auto;
+  margin-right:auto
+ }
+ .hero-actions{
+  justify-content:center
+ }
+ .hero-stage{height:430px}
  .category-grid{grid-template-columns:repeat(3,1fr)}
  .template-grid{grid-template-columns:repeat(2,1fr)}
  .features{grid-template-columns:repeat(2,1fr)}
  .footer{grid-template-columns:1fr 1fr}
 }
+
 @media(max-width:600px){
- .nav{height:68px;padding:0 17px}
- .logo{font-size:23px}
- .hero{padding-top:115px;min-height:auto}
- .hero h1{font-size:46px}
- .hero-text{font-size:15px}
- .hero-card{width:280px;height:390px}
- .card-content h2{font-size:36px}
- .section{padding:70px 17px}
- .heading h2{font-size:34px}
+ .nav{
+  height:67px;
+  padding:0 16px
+ }
+ .logo{font-size:26px}
+ .hero{
+  padding-top:110px;
+  min-height:auto
+ }
+ .hero h1{font-size:53px}
+ .hero-text{font-size:14px}
+ .hero-stage{height:345px}
+ .hero-envelope{
+  width:290px;
+  height:210px
+ }
+ .env-flap{height:122px}
+ .env-letter{
+  width:215px;
+  height:145px;
+  left:37px;
+  top:29px
+ }
+ .env-letter strong{font-size:26px}
+ .flower{font-size:42px}
+ .section{padding:68px 16px}
+ .heading h2{font-size:39px}
  .category-grid{grid-template-columns:repeat(2,1fr)}
  .template-grid{grid-template-columns:1fr}
  .features{grid-template-columns:1fr}
  .steps{grid-template-columns:1fr}
- .cta h2{font-size:35px}
+ .cta h2{font-size:38px}
  .footer{grid-template-columns:1fr}
  .form{grid-template-columns:1fr}
- .field.full,.form-actions{grid-column:auto}
+ .field.full,
+ .form-actions{grid-column:auto}
  .invitation-info{grid-template-columns:1fr}
- .invitation-top h1{font-size:40px}
+ .invitation-top{min-height:360px}
+ .invitation-top h1{font-size:48px}
+ .rsvp-row{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -462,466 +1089,545 @@ footer{
 <body>
 
 <div class="loading" id="loading">
- <div class="spinner"></div>
- <strong>Davetiye hazırlanıyor...</strong>
+ <div class="loader"></div>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <div id="mainSite">
 
 <header>
-<nav class="nav">
- <a class="logo" href="#anasayfa">Mimoza <span>Davetiye</span></a>
+ <div class="nav">
+  <a href="#" class="logo">Mimoza<span>.</span></a>
 
- <ul class="navlinks">
-  <li><a href="#sablonlar">Şablonlar</a></li>
-  <li><a href="#nasil">Nasıl Çalışır?</a></li>
-  <li><a href="#ozellikler">Özellikler</a></li>
-  <li><a href="#sss">SSS</a></li>
- </ul>
+  <ul class="navlinks">
+   <li><a href="#anasayfa">Ana Sayfa</a></li>
+   <li><a href="#sablonlar">Şablonlar</a></li>
+   <li><a href="#ozellikler">Özellikler</a></li>
+   <li><a href="#nasil">Nasıl Çalışır?</a></li>
+  </ul>
 
- <div class="nav-actions">
-  <button class="btn btn-outline" onclick="openCreator()">Giriş Yap</button>
-  <button class="btn btn-dark" onclick="openCreator()">Davetiye Oluştur</button>
+  <div class="nav-actions">
+   <a href="#sablonlar" class="btn btn-dark">Şablonları Gör</a>
+  </div>
  </div>
-
- <button class="mobile-btn" onclick="openCreator()">☰</button>
-</nav>
 </header>
 
 <section class="hero" id="anasayfa">
+
+ <div class="flower f1">🌸</div>
+ <div class="flower f2">🌿</div>
+
  <div class="hero-content">
 
   <div>
-   <div class="eyebrow">Özel günleriniz için dijital davetiye</div>
+   <div class="eyebrow">Dijital Davetiye</div>
 
-   <h1>Anınızı <em>çiçeklendirin.</em></h1>
+   <h1>
+    Özel gününüzü<br>
+    <em>unutulmaz</em> yapın.
+   </h1>
 
    <p class="hero-text">
-    Mimoza Davetiye ile en özel gününüz için zarif,
-    modern ve size özel bir davetiye hazırlayın.
-    Şablonunuzu seçin, bilgilerinizi ekleyin ve
-    davetiyenizi sevdiklerinizle paylaşın.
+    Zarif tasarımlar, hareketli çiçekler, modern zarf animasyonları
+    ve size özel davetiye bağlantıları.
    </p>
 
    <div class="hero-actions">
-    <button class="btn btn-dark"
-      onclick="document.getElementById('sablonlar').scrollIntoView()">
-      Şablonları Keşfet →
-    </button>
-
-    <button class="btn btn-gold" onclick="openCreator()">
-      5 Dakikada Davetiye Oluştur
-    </button>
+    <a href="#sablonlar" class="btn btn-dark">Şablonları İncele</a>
+    <a href="#nasil" class="btn btn-outline">Nasıl Çalışıyor?</a>
    </div>
 
    <div class="hero-mini">
-    ✓ Mobil uyumlu &nbsp; ✓ Kişiye özel link &nbsp; ✓ Kolay paylaşım
+    ✦ Mobil uyumlu &nbsp; ✦ Hareketli &nbsp; ✦ Kişiye özel
    </div>
   </div>
 
-  <div class="hero-card">
-   <div class="card-content">
-    <small>DAVETLİSİNİZ</small>
-    <h2>Ahmet<br>&amp; Ayşe</h2>
-    <p>20 Eylül 2026 · İstanbul</p>
+  <div class="hero-stage">
+
+   <div class="hero-envelope">
+
+    <div class="env-back"></div>
+
+    <div class="env-letter">
+     <div>
+      <small>DAVETLİSİNİZ</small>
+      <strong>Ayşe<br>&amp; Samet</strong>
+     </div>
+    </div>
+
+    <div class="env-flap"></div>
+
    </div>
+
   </div>
 
  </div>
 </section>
 
 <section class="section categories">
-<div class="container">
- <div class="heading">
-  <div class="eyebrow">Kategoriler</div>
-  <h2>Her özel güne bir davetiye</h2>
-  <p>Hayatınızdaki güzel anlara uygun tasarımı kolayca seçin.</p>
- </div>
 
- <div class="category-grid">
-  <div class="category" onclick="filterCategory('Düğün')"><div class="category-icon">💍</div><strong>Düğün</strong></div>
-  <div class="category" onclick="filterCategory('Nişan')"><div class="category-icon">💞</div><strong>Nişan</strong></div>
-  <div class="category" onclick="filterCategory('Kına')"><div class="category-icon">🌹</div><strong>Kına</strong></div>
-  <div class="category" onclick="filterCategory('Sünnet')"><div class="category-icon">👑</div><strong>Sünnet</strong></div>
-  <div class="category" onclick="filterCategory('Doğum Günü')"><div class="category-icon">🎂</div><strong>Doğum Günü</strong></div>
-  <div class="category" onclick="filterCategory('Baby Shower')"><div class="category-icon">🍼</div><strong>Baby Shower</strong></div>
+ <div class="container">
+
+  <div class="heading">
+   <div class="eyebrow">Her özel gün için</div>
+   <h2>Hayalinize uygun davetiye</h2>
+   <p>
+    Düğünden doğum gününe, nişandan baby shower'a kadar
+    farklı tarzlarda hazırlanmış şablonlar.
+   </p>
+  </div>
+
+  <div class="category-grid">
+
+   <div class="category">
+    <div class="category-icon">💍</div>
+    <strong>Düğün</strong>
+   </div>
+
+   <div class="category">
+    <div class="category-icon">💐</div>
+    <strong>Nişan</strong>
+   </div>
+
+   <div class="category">
+    <div class="category-icon">🌙</div>
+    <strong>Kına</strong>
+   </div>
+
+   <div class="category">
+    <div class="category-icon">🎂</div>
+    <strong>Doğum Günü</strong>
+   </div>
+
+   <div class="category">
+    <div class="category-icon">👶</div>
+    <strong>Baby Shower</strong>
+   </div>
+
+   <div class="category">
+    <div class="category-icon">✨</div>
+    <strong>Özel Gün</strong>
+   </div>
+
+  </div>
  </div>
-</div>
 </section>
 
 <section class="section templates" id="sablonlar">
-<div class="container">
 
- <div class="heading">
-  <div class="eyebrow">Mimoza Koleksiyonu</div>
-  <h2>Hayalinizdeki şablonu seçin</h2>
-  <p>Özel gününüz için zarif tasarımlar.</p>
- </div>
+ <div class="container">
 
- <div class="filter">
-  <button class="active" onclick="filterCategory('all',this)">Tümü</button>
-  <button onclick="filterCategory('Düğün',this)">Düğün</button>
-  <button onclick="filterCategory('Nişan',this)">Nişan</button>
-  <button onclick="filterCategory('Kına',this)">Kına</button>
-  <button onclick="filterCategory('Sünnet',this)">Sünnet</button>
-  <button onclick="filterCategory('Doğum Günü',this)">Doğum Günü</button>
- </div>
-
- <div class="template-grid">
-
-  <article class="template" data-category="Düğün">
-   <div class="preview one">
-    <div class="mini-card">
-     <div class="mini-card-content">
-      <small>DAVETLİSİNİZ</small>
-      <strong>Ahmet<br>&amp; Ayşe</strong>
-      <span>20 Eylül 2026</span>
-     </div>
-    </div>
-   </div>
-   <div class="info">
-    <div class="info-top"><h3>Mimoza</h3><span class="tag">DÜĞÜN</span></div>
-    <p>Romantik · Zarif · Çiçekli</p>
-    <button class="use" onclick="openCreator('Mimoza')">Bu Şablonu Kullan</button>
-   </div>
-  </article>
-
-  <article class="template" data-category="Düğün">
-   <div class="preview two">
-    <div class="mini-card">
-     <div class="mini-card-content">
-      <small>OUR WEDDING</small>
-      <strong>Elif<br>&amp; Mert</strong>
-      <span>Love Story</span>
-     </div>
-    </div>
-   </div>
-   <div class="info">
-    <div class="info-top"><h3>Mimoza Bahçesi</h3><span class="tag">DÜĞÜN</span></div>
-    <p>Doğal · Sade · Modern</p>
-    <button class="use" onclick="openCreator('Mimoza Bahçesi')">Bu Şablonu Kullan</button>
-   </div>
-  </article>
-
-  <article class="template" data-category="Nişan">
-   <div class="preview three">
-    <div class="mini-card">
-     <div class="mini-card-content">
-      <small>ENGAGEMENT</small>
-      <strong>Zeynep<br>&amp; Can</strong>
-      <span>Birlikte...</span>
-     </div>
-    </div>
-   </div>
-   <div class="info">
-    <div class="info-top"><h3>Altın Mimoza</h3><span class="tag">NİŞAN</span></div>
-    <p>Altın · Zarif · Premium</p>
-    <button class="use" onclick="openCreator('Altın Mimoza')">Bu Şablonu Kullan</button>
-   </div>
-  </article>
-
-  <article class="template" data-category="Kına">
-   <div class="preview four">
-    <div class="mini-card">
-     <div class="mini-card-content">
-      <small>KINA GECESİ</small>
-      <strong>Gelin<br>Gecesi</strong>
-      <span>Hoş Geldiniz</span>
-     </div>
-    </div>
-   </div>
-   <div class="info">
-    <div class="info-top"><h3>Mimoza Kına</h3><span class="tag">KINA</span></div>
-    <p>Geleneksel · Şık · Özel</p>
-    <button class="use" onclick="openCreator('Mimoza Kına')">Bu Şablonu Kullan</button>
-   </div>
-  </article>
-
-  <article class="template" data-category="Sünnet">
-   <div class="preview five">
-    <div class="mini-card">
-     <div class="mini-card-content">
-      <small>SÜNNET DÜĞÜNÜ</small>
-      <strong>Emir</strong>
-      <span>Prensimizin günü</span>
-     </div>
-    </div>
-   </div>
-   <div class="info">
-    <div class="info-top"><h3>Mimoza Prens</h3><span class="tag">SÜNNET</span></div>
-    <p>Neşeli · Çocuk · Modern</p>
-    <button class="use" onclick="openCreator('Mimoza Prens')">Bu Şablonu Kullan</button>
-   </div>
-  </article>
-
-  <article class="template" data-category="Doğum Günü">
-   <div class="preview six">
-    <div class="mini-card">
-     <div class="mini-card-content">
-      <small>BIRTHDAY</small>
-      <strong>Deniz</strong>
-      <span>Yeni yaşımı kutluyoruz</span>
-     </div>
-    </div>
-   </div>
-   <div class="info">
-    <div class="info-top"><h3>Mimoza Party</h3><span class="tag">DOĞUM GÜNÜ</span></div>
-    <p>Modern · Eğlenceli · Renkli</p>
-    <button class="use" onclick="openCreator('Mimoza Party')">Bu Şablonu Kullan</button>
-   </div>
-  </article>
-
- </div>
-</div>
-</section>
-
-<section class="section" id="nasil">
-<div class="container">
- <div class="heading">
-  <div class="eyebrow">Çok kolay</div>
-  <h2>Davetiye nasıl hazırlanır?</h2>
-  <p>Teknik bilgiye gerek yok.</p>
- </div>
-
- <div class="steps">
-  <div class="step">
-   <div class="step-number">1</div>
-   <h3>Şablonunu seç</h3>
-   <p>Size uygun tasarımı seçin.</p>
+  <div class="heading">
+   <div class="eyebrow">Şablon koleksiyonu</div>
+   <h2>Zarif. Minimal. Hareketli.</h2>
+   <p>
+    Beğendiğiniz tasarımı seçin ve kendi davetiyenizi oluşturun.
+   </p>
   </div>
 
-  <div class="step">
-   <div class="step-number">2</div>
-   <h3>Bilgilerini ekle</h3>
-   <p>İsim, tarih, saat ve mekan bilgilerinizi ekleyin.</p>
+  <div class="filter">
+
+   <button class="active" onclick="filterCategory('all',this)">
+    Tümü
+   </button>
+
+   <button onclick="filterCategory('Düğün',this)">
+    Düğün
+   </button>
+
+   <button onclick="filterCategory('Nişan',this)">
+    Nişan
+   </button>
+
+   <button onclick="filterCategory('Kına',this)">
+    Kına
+   </button>
+
+   <button onclick="filterCategory('Baby Shower',this)">
+    Baby Shower
+   </button>
+
+   <button onclick="filterCategory('Doğum Günü',this)">
+    Doğum Günü
+   </button>
+
   </div>
 
-  <div class="step">
-   <div class="step-number">3</div>
-   <h3>Paylaş</h3>
-   <p>Size özel bağlantınızı misafirlerinizle paylaşın.</p>
-  </div>
+  <div class="template-grid" id="templateGrid"></div>
+
  </div>
-</div>
 </section>
 
 <section class="section feature-section" id="ozellikler">
-<div class="container">
- <div class="heading">
-  <div class="eyebrow">Dijital davetiyenin gücü</div>
-  <h2>Bir davetiyeden çok daha fazlası</h2>
-  <p>Davetiyenizi interaktif hale getirin.</p>
- </div>
 
- <div class="features">
-  <div class="feature"><div class="feature-icon">💌</div><h3>LCV / Katılım</h3><p>Misafirler katılım durumlarını bildirebilir.</p></div>
-  <div class="feature"><div class="feature-icon">🎵</div><h3>Müzik</h3><p>Davetiyenize özel müzik ekleyebilirsiniz.</p></div>
-  <div class="feature"><div class="feature-icon">🎙️</div><h3>Sesli Karşılama</h3><p>Misafirlerinizi kendi sesinizle karşılayın.</p></div>
-  <div class="feature"><div class="feature-icon">📸</div><h3>Anı Duvarı</h3><p>Fotoğraf ve anılarınızı paylaşın.</p></div>
-  <div class="feature"><div class="feature-icon">💛</div><h3>Dilek Kutusu</h3><p>Misafirlerinizden güzel dilekler alın.</p></div>
-  <div class="feature"><div class="feature-icon">🎁</div><h3>Dijital Hediye</h3><p>IBAN ve hediye bilgilerinizi ekleyin.</p></div>
-  <div class="feature"><div class="feature-icon">📍</div><h3>Konum</h3><p>Etkinlik mekanınızı paylaşın.</p></div>
-  <div class="feature"><div class="feature-icon">📊</div><h3>İstatistik</h3><p>Davetiyenizin görüntülenmelerini takip edin.</p></div>
+ <div class="container">
+
+  <div class="heading">
+   <div class="eyebrow">Mimoza deneyimi</div>
+   <h2>Basit ama etkileyici</h2>
+   <p>
+    Davetiyenizi sadece bir görsel olmaktan çıkarıp
+    interaktif bir deneyime dönüştürüyoruz.
+   </p>
+  </div>
+
+  <div class="features">
+
+   <div class="feature">
+    <div class="feature-icon">🌸</div>
+    <h3>Hareketli Çiçekler</h3>
+    <p>
+     Sayfa üzerinde zarif şekilde hareket eden
+     çiçek ve yaprak animasyonları.
+    </p>
+   </div>
+
+   <div class="feature">
+    <div class="feature-icon">💌</div>
+    <h3>Zarf Animasyonu</h3>
+    <p>
+     Davetiye açılışında modern ve şık
+     zarf animasyonu.
+    </p>
+   </div>
+
+   <div class="feature">
+    <div class="feature-icon">📍</div>
+    <h3>Konum</h3>
+    <p>
+     Misafirleriniz tek dokunuşla
+     etkinlik konumunu açabilir.
+    </p>
+   </div>
+
+   <div class="feature">
+    <div class="feature-icon">💬</div>
+    <h3>Katılım Formu</h3>
+    <p>
+     Davetlileriniz katılım durumlarını
+     doğrudan davetiye üzerinden gönderebilir.
+    </p>
+   </div>
+
+  </div>
  </div>
-</div>
+</section>
+
+<section class="section" id="nasil">
+
+ <div class="container">
+
+  <div class="heading">
+   <div class="eyebrow">3 kolay adım</div>
+   <h2>Davetiye oluşturmak çok kolay</h2>
+  </div>
+
+  <div class="steps">
+
+   <div class="step">
+    <div class="step-number">1</div>
+    <h3>Şablonunu seç</h3>
+    <p>
+     Tarzınıza uygun tasarımı koleksiyondan seçin.
+    </p>
+   </div>
+
+   <div class="step">
+    <div class="step-number">2</div>
+    <h3>Bilgilerini gir</h3>
+    <p>
+     İsim, tarih, saat, mekan ve diğer bilgileri ekleyin.
+    </p>
+   </div>
+
+   <div class="step">
+    <div class="step-number">3</div>
+    <h3>Bağlantını paylaş</h3>
+    <p>
+     Oluşturulan özel davetiye bağlantısını
+     misafirlerinizle paylaşın.
+    </p>
+   </div>
+
+  </div>
+ </div>
 </section>
 
 <section class="cta">
- <div class="container">
-  <div class="eyebrow">Mimoza Davetiye</div>
-  <h2>Özel gününüz için<br>çiçek gibi bir davetiye.</h2>
-  <p>Şablonunuzu seçin ve hikayenizi oluşturmaya başlayın.</p>
-  <button class="btn btn-dark" onclick="openCreator()">Davetiye Oluştur →</button>
- </div>
+
+ <h2>
+  En güzel anlarınız
+  güzel bir davetiyeyle başlasın.
+ </h2>
+
+ <p>
+  Ayşe &amp; Samet gibi kendi hikayenizi oluşturun.
+ </p>
+
+ <a href="#sablonlar" class="btn btn-dark">
+  Şablonları Gör
+ </a>
+
 </section>
 
-<footer id="sss">
-<div class="footer">
- <div>
-  <h3>Mimoza <span>Davetiye</span></h3>
-  <p>Özel günlerinizi dijital dünyada zarif, modern ve unutulmaz hale getiriyoruz.</p>
+<footer>
+
+ <div class="footer">
+
+  <div>
+   <h3>Mimoza<span>.</span></h3>
+   <p>
+    Özel günleriniz için zarif,
+    modern ve hareketli dijital davetiyeler.
+   </p>
+  </div>
+
+  <div>
+   <h4>Menü</h4>
+   <a href="#anasayfa">Ana Sayfa</a>
+   <a href="#sablonlar">Şablonlar</a>
+   <a href="#ozellikler">Özellikler</a>
+   <a href="#nasil">Nasıl Çalışır?</a>
+  </div>
+
+  <div>
+   <h4>Davetiye</h4>
+   <p>Mobil uyumlu</p>
+   <p>Hareketli tasarım</p>
+   <p>Kişiye özel bağlantı</p>
+  </div>
+
  </div>
 
- <div>
-  <h4>Keşfet</h4>
-  <a href="#anasayfa">Ana Sayfa</a>
-  <a href="#sablonlar">Şablonlar</a>
-  <a href="#nasil">Nasıl Çalışır?</a>
-  <a href="#ozellikler">Özellikler</a>
+ <div class="copy">
+  © 2026 Mimoza Dijital Davetiye
  </div>
 
- <div>
-  <h4>Destek</h4>
-  <a href="#sss">Sık Sorulan Sorular</a>
-  <a href="#">Gizlilik</a>
-  <a href="#">Kullanım Koşulları</a>
- </div>
-</div>
-
-<div class="copy">© 2026 Mimoza Davetiye · Tüm hakları saklıdır.</div>
 </footer>
 
 </div>
 
-<!-- DAVETİYE OLUŞTURMA -->
-
 <div class="modal" id="creatorModal">
-<div class="modal-box">
 
- <button class="close" onclick="closeCreator()">×</button>
+ <div class="modal-box">
 
- <div class="eyebrow">Mimoza Davetiye</div>
- <h2 class="modal-title" id="modalTitle">Davetiye Oluştur</h2>
- <p class="modal-sub">
-  Bilgilerinizi girin. Davetiyeniz kaydedilecek ve size özel bir bağlantı oluşturulacak.
- </p>
+  <button class="close" onclick="closeCreator()">×</button>
 
- <form class="form" id="invitationForm">
-
-  <div class="field">
-   <label>Birinci isim</label>
-   <input id="nameOne" required placeholder="Ahmet">
+  <div class="modal-title" id="modalTitle">
+   Davetiye oluştur
   </div>
 
-  <div class="field">
-   <label>İkinci isim</label>
-   <input id="nameTwo" required placeholder="Ayşe">
+  <div class="modal-sub">
+   Bilgilerinizi girin. Size özel davetiye bağlantınız oluşturulsun.
   </div>
 
-  <div class="field">
-   <label>Etkinlik türü</label>
-   <select id="eventType">
-    <option>Düğün</option>
-    <option>Nişan</option>
-    <option>Kına</option>
-    <option>Sünnet</option>
-    <option>Doğum Günü</option>
-    <option>Baby Shower</option>
-   </select>
-  </div>
+  <form class="form" id="invitationForm">
 
-  <div class="field">
-   <label>Etkinlik tarihi</label>
-   <input id="eventDate" type="date" required>
-  </div>
-
-  <div class="field">
-   <label>Saat</label>
-   <input id="eventTime" type="time">
-  </div>
-
-  <div class="field">
-   <label>Mekan</label>
-   <input id="venue" placeholder="Mimoza Davet Salonu">
-  </div>
-
-  <div class="field full">
-   <label>Adres</label>
-   <input id="address" placeholder="Etkinlik adresi">
-  </div>
-
-  <div class="field full">
-   <label>Özel mesaj</label>
-   <textarea id="message" placeholder="Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız."></textarea>
-  </div>
-
-  <div class="form-message" id="formMessage"></div>
-
-  <div class="form-actions">
-   <button class="btn btn-dark" type="submit">
-    Davetiyeyi Oluştur →
-   </button>
-  </div>
-
- </form>
-</div>
-</div>
-
-<!-- GERÇEK DAVETİYE SAYFASI -->
-
-<section class="invitation-page" id="invitationPage">
-
- <div class="invitation-wrap">
-
-  <div class="invitation-top">
-   <div class="small">DAVETLİSİNİZ</div>
-   <h1 id="inviteNames">Ahmet &amp; Ayşe</h1>
-   <p id="inviteType">Düğün</p>
-  </div>
-
-  <div class="invitation-body">
-
-   <div class="invitation-info">
-
-    <div class="inv-info">
-     <small>Tarih</small>
-     <strong id="inviteDate">-</strong>
-    </div>
-
-    <div class="inv-info">
-     <small>Saat</small>
-     <strong id="inviteTime">-</strong>
-    </div>
-
-    <div class="inv-info">
-     <small>Mekan</small>
-     <strong id="inviteVenue">-</strong>
-    </div>
-
-    <div class="inv-info">
-     <small>Adres</small>
-     <strong id="inviteAddress">-</strong>
-    </div>
-
+   <div class="field">
+    <label>1. İsim</label>
+    <input
+     id="nameOne"
+     type="text"
+     value="Ayşe"
+     placeholder="Ayşe"
+     required
+    >
    </div>
 
-   <div class="inv-message" id="inviteMessage">
-    Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.
+   <div class="field">
+    <label>2. İsim</label>
+    <input
+     id="nameTwo"
+     type="text"
+     value="Samet"
+     placeholder="Samet"
+     required
+    >
    </div>
 
-   <div class="rsvp">
+   <div class="field">
+    <label>Etkinlik</label>
 
-    <h2>Katılım Bildirimi</h2>
+    <select id="eventType">
 
-    <input id="rsvpName" placeholder="Adınız Soyadınız">
+     <option>Düğün</option>
+     <option>Nişan</option>
+     <option>Kına</option>
+     <option>Doğum Günü</option>
+     <option>Baby Shower</option>
+     <option>Özel Gün</option>
 
-    <select id="rsvpStatus">
-     <option value="katilacak">Katılacağım</option>
-     <option value="katilamayacak">Katılamayacağım</option>
     </select>
+   </div>
 
-    <input id="rsvpCount" type="number" min="1" value="1" placeholder="Kişi sayısı">
+   <div class="field">
+    <label>Tarih</label>
+    <input id="eventDate" type="date">
+   </div>
 
-    <button class="btn btn-dark" style="width:100%" onclick="sendRSVP()">
-     Katılımımı Bildir
-    </button>
+   <div class="field">
+    <label>Saat</label>
+    <input id="eventTime" type="time">
+   </div>
 
-    <div class="form-message" id="rsvpMessage"></div>
+   <div class="field">
+    <label>Mekan</label>
+    <input id="venue" type="text" placeholder="Mimoza Davet Salonu">
+   </div>
+
+   <div class="field full">
+    <label>Adres</label>
+    <input id="address" type="text" placeholder="Adres bilgisi">
+   </div>
+
+   <div class="field full">
+    <label>Mesaj</label>
+
+    <textarea
+     id="message"
+     placeholder="Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız."
+    ></textarea>
 
    </div>
 
-   <div class="share">
+   <div class="form-message" id="formMessage"></div>
 
-    <button class="btn btn-gold" onclick="shareInvitation()">
-     WhatsApp'ta Paylaş
+   <div class="form-actions">
+    <button class="btn btn-gold" type="submit">
+     Davetiyeyi Oluştur
     </button>
-
-    <button class="btn btn-outline" onclick="openMap()">
-     📍 Konumu Aç
-    </button>
-
    </div>
 
-  </div>
+  </form>
+
  </div>
 
-</section>
+</div>
+
+<div id="invitationPage">
+
+ <section class="invitation-top" id="invitationTop">
+
+  <div class="invitation-content">
+
+   <small id="inviteType">
+    DAVETLİSİNİZ
+   </small>
+
+   <h1 id="inviteNames">
+    Ayşe &amp; Samet
+   </h1>
+
+   <div class="sub">
+    Sizi bu özel günümüzde aramızda görmekten mutluluk duyarız.
+   </div>
+
+  </div>
+
+ </section>
+
+ <div class="invitation-body">
+
+  <div class="invitation-message" id="inviteMessage">
+   Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.
+  </div>
+
+  <div class="invitation-info">
+
+   <div class="inv-info">
+    <small>Tarih</small>
+    <strong id="inviteDate">-</strong>
+   </div>
+
+   <div class="inv-info">
+    <small>Saat</small>
+    <strong id="inviteTime">-</strong>
+   </div>
+
+   <div class="inv-info">
+    <small>Mekan</small>
+    <strong id="inviteVenue">-</strong>
+   </div>
+
+   <div class="inv-info">
+    <small>Adres</small>
+    <strong id="inviteAddress">-</strong>
+   </div>
+
+  </div>
+
+  <div class="rsvp">
+
+   <h2>Katılım Bildirimi</h2>
+
+   <div class="rsvp-row">
+
+    <input
+     id="rsvpName"
+     type="text"
+     placeholder="Adınız Soyadınız"
+    >
+
+    <select id="rsvpStatus">
+
+     <option value="Katılacağım">
+      Katılacağım
+     </option>
+
+     <option value="Katılamayacağım">
+      Katılamayacağım
+     </option>
+
+    </select>
+
+    <select id="rsvpCount">
+
+     <option value="1">1 Kişi</option>
+     <option value="2">2 Kişi</option>
+     <option value="3">3 Kişi</option>
+     <option value="4">4 Kişi</option>
+     <option value="5">5 Kişi</option>
+
+    </select>
+
+   </div>
+
+   <button
+    class="btn btn-dark"
+    style="margin-top:12px"
+    onclick="sendRSVP()"
+   >
+    Katılımımı Bildir
+   </button>
+
+   <div class="rsvp-message" id="rsvpMessage"></div>
+
+  </div>
+
+  <div class="invitation-actions">
+
+   <button
+    class="btn btn-dark"
+    onclick="shareInvitation()"
+   >
+    📤 Davetiyeyi Paylaş
+   </button>
+
+   <button
+    class="btn btn-outline"
+    onclick="openMap()"
+   >
+    📍 Konumu Aç
+   </button>
+
+  </div>
+
+ </div>
+
+</div>
 
 <script>
-
-/* =========================
-   SUPABASE
-========================= */
 
 const SUPABASE_URL =
 "https://suczucxdwohoznllxjnj.supabase.co";
@@ -929,19 +1635,141 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_M80UbCGzVsY8BN-z7s2zsQ_JX4fhhjo";
 
-const db = window.supabase.createClient(
+const db =
+window.supabase.createClient(
  SUPABASE_URL,
  SUPABASE_KEY
 );
 
-/* =========================
-   GENEL
-========================= */
+const templates=[
 
-let selectedTemplate = "Mimoza";
-let currentInvitation = null;
+{
+ id:"flora",
+ name:"Flora",
+ cat:"Düğün",
+ desc:"Çiçekli · Romantik · Zarif",
+ preview:"p1",
+ label:"DAVETLİSİNİZ",
+ accent:"#b89452"
+},
 
-const loading = document.getElementById("loading");
+{
+ id:"botanic",
+ name:"Botanik",
+ cat:"Düğün",
+ desc:"Doğal · Yeşil · Modern",
+ preview:"p2",
+ label:"OUR WEDDING",
+ accent:"#78866d"
+},
+
+{
+ id:"rose",
+ name:"Rose Garden",
+ cat:"Düğün",
+ desc:"Gül · Yumuşak · Romantik",
+ preview:"p3",
+ label:"LOVE STORY",
+ accent:"#b98280"
+},
+
+{
+ id:"lavender",
+ name:"Lavanta",
+ cat:"Nişan",
+ desc:"Lavanta · Minimal · Şık",
+ preview:"p4",
+ label:"ENGAGEMENT",
+ accent:"#8d829c"
+},
+
+{
+ id:"aqua",
+ name:"Aqua Bloom",
+ cat:"Nişan",
+ desc:"Ferahlık · Zarif · Hafif",
+ preview:"p5",
+ label:"SAVE THE DATE",
+ accent:"#6e8990"
+},
+
+{
+ id:"peony",
+ name:"Şakayık",
+ cat:"Düğün",
+ desc:"Pastel · Çiçek · Premium",
+ preview:"p6",
+ label:"DAVETLİSİNİZ",
+ accent:"#b98280"
+},
+
+{
+ id:"linen",
+ name:"Keten",
+ cat:"Düğün",
+ desc:"Keten · Sade · Editorial",
+ preview:"p7",
+ label:"AYŞE & SAMET",
+ accent:"#a28355"
+},
+
+{
+ id:"moon",
+ name:"Moonlight",
+ cat:"Nişan",
+ desc:"Gece · Zarif · Modern",
+ preview:"p8",
+ label:"OUR NIGHT",
+ accent:"#8d829c"
+},
+
+{
+ id:"olive",
+ name:"Olive Garden",
+ cat:"Kına",
+ desc:"Zeytin · Botanik · Doğal",
+ preview:"p9",
+ label:"KINA GECESİ",
+ accent:"#78866d"
+},
+
+{
+ id:"gold",
+ name:"Champagne",
+ cat:"Düğün",
+ desc:"Altın · Premium · Temiz",
+ preview:"p10",
+ label:"THE WEDDING",
+ accent:"#b89452"
+},
+
+{
+ id:"sky",
+ name:"Sky Letter",
+ cat:"Baby Shower",
+ desc:"Gökyüzü · Hafif · Modern",
+ preview:"p11",
+ label:"WELCOME BABY",
+ accent:"#6e8990"
+},
+
+{
+ id:"blush",
+ name:"Blush Party",
+ cat:"Doğum Günü",
+ desc:"Pembe · Eğlenceli · Zarif",
+ preview:"p12",
+ label:"CELEBRATE",
+ accent:"#b98280"
+}
+
+];
+
+let selectedTemplate="Flora";
+let currentInvitation=null;
+
+const loading =
+document.getElementById("loading");
 
 function showLoading(){
  loading.classList.add("show");
@@ -951,49 +1779,107 @@ function hideLoading(){
  loading.classList.remove("show");
 }
 
-/* =========================
-   OLUŞTURUCU
-========================= */
+function toast(t){
 
-function openCreator(template){
+ const el =
+ document.getElementById("toast");
 
- selectedTemplate = template || "Mimoza";
+ el.textContent=t;
 
- document.getElementById("modalTitle").textContent =
- selectedTemplate + " şablonunu oluştur";
+ el.classList.add("show");
 
- document.getElementById("creatorModal").classList.add("show");
+ setTimeout(
+  ()=>el.classList.remove("show"),
+  2500
+ );
+
 }
 
-function closeCreator(){
- document.getElementById("creatorModal").classList.remove("show");
+function renderTemplates(list=templates){
+
+ const grid =
+ document.getElementById("templateGrid");
+
+ grid.innerHTML =
+ list.map(t=>`
+
+ <article
+  class="template"
+  data-category="${t.cat}"
+ >
+
+  <div class="preview ${t.preview}">
+
+   <div class="badge-motion">
+    ✦ HAREKETLİ DETAY
+   </div>
+
+   <div class="petal">🌸</div>
+   <div class="petal">🌿</div>
+
+   <div class="mini-card">
+
+    <div class="mini-content">
+
+     <small>${t.label}</small>
+
+     <strong>
+      Ayşe<br>&amp; Samet
+     </strong>
+
+     <span>
+      20 Eylül 2026
+     </span>
+
+    </div>
+
+   </div>
+
+  </div>
+
+  <div class="info">
+
+   <div class="info-top">
+
+    <h3>${t.name}</h3>
+
+    <span class="tag">
+     ${t.cat.toUpperCase()}
+    </span>
+
+   </div>
+
+   <p>${t.desc}</p>
+
+   <button
+    class="use"
+    onclick="openCreator('${t.name}')"
+   >
+    Bu Şablonu Kullan
+   </button>
+
+  </div>
+
+ </article>
+
+ `).join("");
+
 }
 
-document.getElementById("creatorModal").addEventListener("click",e=>{
- if(e.target.id==="creatorModal"){
-  closeCreator();
- }
-});
-
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){
-  closeCreator();
- }
-});
-
-/* =========================
-   FİLTRE
-========================= */
+renderTemplates();
 
 function filterCategory(category,button){
 
- const cards=document.querySelectorAll(".template");
+ const cards =
+ document.querySelectorAll(".template");
 
- cards.forEach(card=>{
+ cards.forEach(c=>{
 
-  card.style.display =
-   category==="all" ||
-   card.dataset.category===category
+  c.style.display =
+   (
+    category==="all" ||
+    c.dataset.category===category
+   )
    ? "block"
    : "none";
 
@@ -1001,19 +1887,69 @@ function filterCategory(category,button){
 
  if(button){
 
-  document.querySelectorAll(".filter button")
-  .forEach(b=>b.classList.remove("active"));
+  document
+   .querySelectorAll(".filter button")
+   .forEach(
+    b=>b.classList.remove("active")
+   );
 
   button.classList.add("active");
+
  }
 
- document.getElementById("sablonlar")
- .scrollIntoView({behavior:"smooth"});
+ document
+  .getElementById("sablonlar")
+  .scrollIntoView({
+   behavior:"smooth"
+  });
+
 }
 
-/* =========================
-   ID OLUŞTURMA
-========================= */
+function openCreator(template){
+
+ selectedTemplate =
+  template || "Flora";
+
+ document.getElementById("modalTitle")
+  .textContent =
+  selectedTemplate +
+  " şablonunu oluştur";
+
+ document
+  .getElementById("creatorModal")
+  .classList.add("show");
+
+}
+
+function closeCreator(){
+
+ document
+  .getElementById("creatorModal")
+  .classList.remove("show");
+
+}
+
+document
+ .getElementById("creatorModal")
+ .addEventListener(
+  "click",
+  e=>{
+   if(
+    e.target.id==="creatorModal"
+   ){
+    closeCreator();
+   }
+  }
+ );
+
+document.addEventListener(
+ "keydown",
+ e=>{
+  if(e.key==="Escape"){
+   closeCreator();
+  }
+ }
+);
 
 function createSlug(){
 
@@ -1025,247 +1961,25 @@ function createSlug(){
  for(let i=0;i<10;i++){
 
   result +=
-   chars[Math.floor(Math.random()*chars.length)];
+   chars[
+    Math.floor(
+     Math.random()*chars.length
+    )
+   ];
 
  }
 
  return result;
-}
-
-/* =========================
-   DAVETİYE OLUŞTUR
-========================= */
-
-document
-.getElementById("invitationForm")
-.addEventListener("submit",async e=>{
-
- e.preventDefault();
-
- showLoading();
-
- const data={
-
-  template:selectedTemplate,
-
-  nameOne:
-   document.getElementById("nameOne").value.trim(),
-
-  nameTwo:
-   document.getElementById("nameTwo").value.trim(),
-
-  eventType:
-   document.getElementById("eventType").value,
-
-  eventDate:
-   document.getElementById("eventDate").value,
-
-  eventTime:
-   document.getElementById("eventTime").value,
-
-  venue:
-   document.getElementById("venue").value.trim(),
-
-  address:
-   document.getElementById("address").value.trim(),
-
-  message:
-   document.getElementById("message").value.trim(),
-
-  slug:createSlug()
-
- };
-
- try{
-
-  /*
-   Supabase invitations tablosuna kayıt
-  */
-
-  const {data:created,error} =
-   await db
-   .from("invitations")
-   .insert({
-
-    slug:data.slug,
-
-    template:data.template,
-
-    name_one:data.nameOne,
-
-    name_two:data.nameTwo,
-
-    event_type:data.eventType,
-
-    event_date:data.eventDate,
-
-    event_time:data.eventTime,
-
-    venue:data.venue,
-
-    address:data.address,
-
-    message:data.message
-
-   })
-   .select()
-   .single();
-
-  if(error) throw error;
-
-  currentInvitation=created;
-
-  closeCreator();
-
-  hideLoading();
-
-  const url =
-   window.location.origin +
-   window.location.pathname +
-   "?davet=" +
-   encodeURIComponent(data.slug);
-
-  document.getElementById("formMessage").innerHTML =
-   "✓ Davetiyeniz oluşturuldu.<br><br>" +
-   "<strong>Davetiye bağlantınız:</strong><br>" +
-   "<a href='"+url+"' target='_blank'>"+url+"</a><br><br>" +
-   "<button class='btn btn-gold' onclick=\"copyLink('"+url+"')\">Bağlantıyı Kopyala</button>";
-
-  document.getElementById("formMessage")
-   .classList.add("show");
-
-  alert(
-   "Davetiye oluşturuldu!\n\n" +
-   url
-  );
-
- }catch(error){
-
-  hideLoading();
-
-  console.error(error);
-
-  alert(
-   "Davetiye kaydedilemedi.\n\n" +
-   "Supabase tablo yapısını kontrol etmen gerekiyor.\n\n" +
-   error.message
-  );
-
- }
-
-});
-
-/* =========================
-   DAVETİYEYİ GETİR
-========================= */
-
-async function loadInvitation(){
-
- const params =
-  new URLSearchParams(window.location.search);
-
- const slug=params.get("davet");
-
- if(!slug) return;
-
- showLoading();
-
- try{
-
-  const {data,error} =
-   await db
-   .from("invitations")
-   .select("*")
-   .eq("slug",slug)
-   .single();
-
-  if(error) throw error;
-
-  currentInvitation=data;
-
-  document.getElementById("mainSite")
-   .style.display="none";
-
-  document.getElementById("invitationPage")
-   .style.display="block";
-
-  document.getElementById("inviteNames")
-   .textContent =
-   (data.name_one || "") +
-   " & " +
-   (data.name_two || "");
-
-  document.getElementById("inviteType")
-   .textContent =
-   data.event_type || "";
-
-  document.getElementById("inviteDate")
-   .textContent =
-   formatDate(data.event_date);
-
-  document.getElementById("inviteTime")
-   .textContent =
-   data.event_time || "-";
-
-  document.getElementById("inviteVenue")
-   .textContent =
-   data.venue || "-";
-
-  document.getElementById("inviteAddress")
-   .textContent =
-   data.address || "-";
-
-  document.getElementById("inviteMessage")
-   .textContent =
-   data.message ||
-   "Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.";
-
-  await registerView(data);
-
- }catch(error){
-
-  console.error(error);
-
-  document.body.innerHTML=`
-   <div style="
-    min-height:100vh;
-    display:grid;
-    place-items:center;
-    background:#fbf8f1;
-    padding:30px;
-    text-align:center;
-    font-family:Arial
-   ">
-    <div>
-     <h1 style="font-family:Georgia,serif">
-      Davetiye bulunamadı
-     </h1>
-     <p style="margin-top:15px;color:#777">
-      Bu davetiye bağlantısı geçersiz veya kaldırılmış olabilir.
-     </p>
-    </div>
-   </div>
-  `;
-
- }finally{
-
-  hideLoading();
-
- }
 
 }
-
-/* =========================
-   TARİH
-========================= */
 
 function formatDate(date){
 
- if(!date) return "-";
+ if(!date)return "-";
 
- const d=new Date(date+"T00:00:00");
-
- return d.toLocaleDateString(
+ return new Date(
+  date+"T00:00:00"
+ ).toLocaleDateString(
   "tr-TR",
   {
    day:"numeric",
@@ -1276,9 +1990,313 @@ function formatDate(date){
 
 }
 
-/* =========================
-   GÖRÜNTÜLEME İSTATİSTİĞİ
-========================= */
+function applyInvitationTheme(templateName){
+
+ const t =
+  templates.find(
+   x=>x.name===templateName
+  ) ||
+  templates[0];
+
+ const top =
+  document.getElementById(
+   "invitationTop"
+  );
+
+ const themes={
+
+  Flora:
+   "linear-gradient(145deg,#f3e4aa,#fffdf7)",
+
+  Botanik:
+   "linear-gradient(145deg,#dce5d5,#faf8f0)",
+
+  "Rose Garden":
+   "linear-gradient(145deg,#ead8d2,#fff8f5)",
+
+  Lavanta:
+   "linear-gradient(145deg,#e0d7e8,#fbf9ff)",
+
+  "Aqua Bloom":
+   "linear-gradient(145deg,#d7e8e7,#f8fcfb)",
+
+  Şakayık:
+   "linear-gradient(145deg,#efd6c2,#fff9f3)",
+
+  Keten:
+   "linear-gradient(145deg,#ded4c4,#fdfaf3)",
+
+  Moonlight:
+   "linear-gradient(145deg,#d7cfe2,#faf8ff)",
+
+  "Olive Garden":
+   "linear-gradient(145deg,#d8e2d2,#f9fbf7)",
+
+  Champagne:
+   "linear-gradient(145deg,#ead7b7,#fffaf0)",
+
+  "Sky Letter":
+   "linear-gradient(145deg,#d9e0e7,#f8fbff)",
+
+  "Blush Party":
+   "linear-gradient(145deg,#e7d2d4,#fff8f8)"
+
+ };
+
+ top.style.background =
+  themes[templateName] ||
+  themes.Flora;
+
+ top.style.setProperty(
+  "--theme",
+  t.accent
+ );
+
+ document.getElementById(
+  "inviteNames"
+ ).style.color=t.accent;
+
+}
+
+document
+ .getElementById("invitationForm")
+ .addEventListener(
+  "submit",
+  async e=>{
+
+   e.preventDefault();
+
+   showLoading();
+
+   const data={
+
+    template:selectedTemplate,
+
+    nameOne:
+     document
+      .getElementById("nameOne")
+      .value.trim(),
+
+    nameTwo:
+     document
+      .getElementById("nameTwo")
+      .value.trim(),
+
+    eventType:
+     document
+      .getElementById("eventType")
+      .value,
+
+    eventDate:
+     document
+      .getElementById("eventDate")
+      .value,
+
+    eventTime:
+     document
+      .getElementById("eventTime")
+      .value,
+
+    venue:
+     document
+      .getElementById("venue")
+      .value.trim(),
+
+    address:
+     document
+      .getElementById("address")
+      .value.trim(),
+
+    message:
+     document
+      .getElementById("message")
+      .value.trim(),
+
+    slug:createSlug()
+
+   };
+
+   try{
+
+    const {
+     data:created,
+     error
+    } =
+    await db
+     .from("invitations")
+     .insert({
+
+      slug:data.slug,
+      template:data.template,
+      name_one:data.nameOne,
+      name_two:data.nameTwo,
+      event_type:data.eventType,
+      event_date:data.eventDate,
+      event_time:data.eventTime,
+      venue:data.venue,
+      address:data.address,
+      message:data.message
+
+     })
+     .select()
+     .single();
+
+    if(error)throw error;
+
+    currentInvitation=created;
+
+    closeCreator();
+
+    hideLoading();
+
+    const url =
+     window.location.origin +
+     window.location.pathname +
+     "?davet=" +
+     encodeURIComponent(data.slug);
+
+    toast("Davetiye oluşturuldu ✓");
+
+    const msg =
+     document.getElementById(
+      "formMessage"
+     );
+
+    msg.innerHTML=
+     "✓ Davetiyeniz oluşturuldu."+
+     "<br><br>"+
+     "<strong>Bağlantı:</strong>"+
+     "<br>"+
+     "<a href='"+url+"' target='_blank'>"+
+     url+
+     "</a>"+
+     "<br><br>"+
+     "<button class='btn btn-gold' "+
+     "onclick=\"copyLink('"+url+"')\">"+
+     "Bağlantıyı Kopyala"+
+     "</button>";
+
+    msg.classList.add("show");
+
+   }
+   catch(error){
+
+    hideLoading();
+
+    console.error(error);
+
+    alert(
+     "Davetiye kaydedilemedi.\n\n"+
+     error.message
+    );
+
+   }
+
+  }
+ );
+
+async function loadInvitation(){
+
+ const slug =
+  new URLSearchParams(
+   window.location.search
+  ).get("davet");
+
+ if(!slug)return;
+
+ showLoading();
+
+ try{
+
+  const {
+   data,
+   error
+  } =
+  await db
+   .from("invitations")
+   .select("*")
+   .eq("slug",slug)
+   .single();
+
+  if(error)throw error;
+
+  currentInvitation=data;
+
+  document.getElementById(
+   "mainSite"
+  ).style.display="none";
+
+  document.getElementById(
+   "invitationPage"
+  ).style.display="block";
+
+  document.getElementById(
+   "inviteNames"
+  ).textContent =
+   (data.name_one||"")+
+   " & "+
+   (data.name_two||"");
+
+  document.getElementById(
+   "inviteType"
+  ).textContent =
+   data.event_type||"";
+
+  document.getElementById(
+   "inviteDate"
+  ).textContent =
+   formatDate(data.event_date);
+
+  document.getElementById(
+   "inviteTime"
+  ).textContent =
+   data.event_time||"-";
+
+  document.getElementById(
+   "inviteVenue"
+  ).textContent =
+   data.venue||"-";
+
+  document.getElementById(
+   "inviteAddress"
+  ).textContent =
+   data.address||"-";
+
+  document.getElementById(
+   "inviteMessage"
+  ).textContent =
+   data.message ||
+   "Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.";
+
+  applyInvitationTheme(
+   data.template
+  );
+
+  await registerView(data);
+
+ }
+ catch(error){
+
+  console.error(error);
+
+  document.body.innerHTML=
+   '<div style="min-height:100vh;display:grid;place-items:center;background:#fbf8f1;padding:30px;text-align:center;font-family:Arial">'+
+   '<div>'+
+   '<h1>Davetiye bulunamadı</h1>'+
+   '<p style="margin-top:15px;color:#777">'+
+   'Bu davetiye bağlantısı geçersiz veya kaldırılmış olabilir.'+
+   '</p>'+
+   '</div>'+
+   '</div>';
+
+ }
+ finally{
+
+  hideLoading();
+
+ }
+
+}
 
 async function registerView(invitation){
 
@@ -1287,14 +2305,12 @@ async function registerView(invitation){
   await db
    .from("invitation_views")
    .insert({
-
     invitation_id:invitation.id,
-
     viewed_at:new Date().toISOString()
-
    });
 
- }catch(error){
+ }
+ catch(error){
 
   console.log(
    "Görüntülenme kaydedilemedi:",
@@ -1305,34 +2321,39 @@ async function registerView(invitation){
 
 }
 
-/* =========================
-   LCV
-========================= */
-
 async function sendRSVP(){
 
- if(!currentInvitation) return;
+ if(!currentInvitation)return;
 
  const name =
-  document.getElementById("rsvpName")
-  .value.trim();
+  document
+   .getElementById("rsvpName")
+   .value.trim();
 
  const status =
-  document.getElementById("rsvpStatus")
-  .value;
+  document
+   .getElementById("rsvpStatus")
+   .value;
 
  const count =
   Number(
-   document.getElementById("rsvpCount").value
+   document
+    .getElementById("rsvpCount")
+    .value
   );
 
  const msg =
-  document.getElementById("rsvpMessage");
+  document.getElementById(
+   "rsvpMessage"
+  );
 
  if(!name){
 
-  msg.innerHTML="Lütfen adınızı yazın.";
+  msg.innerHTML=
+   "Lütfen adınızı yazın.";
+
   msg.classList.add("show");
+
   return;
 
  }
@@ -1341,34 +2362,31 @@ async function sendRSVP(){
 
   const {error} =
    await db
-   .from("rsvps")
-   .insert({
+    .from("rsvps")
+    .insert({
+     invitation_id:currentInvitation.id,
+     name,
+     status,
+     guest_count:count
+    });
 
-    invitation_id:currentInvitation.id,
+  if(error)throw error;
 
-    name:name,
-
-    status:status,
-
-    guest_count:count
-
-   });
-
-  if(error) throw error;
-
-  msg.innerHTML =
+  msg.innerHTML=
    "✓ Katılım bilginiz başarıyla gönderildi. Teşekkür ederiz.";
 
   msg.classList.add("show");
 
-  document.getElementById("rsvpName")
-   .value="";
+  document.getElementById(
+   "rsvpName"
+  ).value="";
 
- }catch(error){
+ }
+ catch(error){
 
   console.error(error);
 
-  msg.innerHTML =
+  msg.innerHTML=
    "Katılım gönderilemedi. Lütfen tekrar deneyin.";
 
   msg.classList.add("show");
@@ -1377,32 +2395,26 @@ async function sendRSVP(){
 
 }
 
-/* =========================
-   PAYLAŞ
-========================= */
-
 function shareInvitation(){
 
- const url=window.location.href;
+ const url =
+  window.location.href;
 
- const text=
- "Mimoza Davetiye 💛\n\n" +
- "Sizi özel günümüzde aramızda görmekten mutluluk duyarız.\n\n" +
- url;
+ const text =
+  "Mimoza Davetiye 💛\n\n"+
+  "Sizi özel günümüzde aramızda görmekten mutluluk duyuyoruz.\n\n"+
+  url;
 
  if(navigator.share){
 
   navigator.share({
-
    title:"Mimoza Davetiye",
-
-   text:text,
-
-   url:url
-
+   text,
+   url
   });
 
- }else{
+ }
+ else{
 
   window.open(
    "https://wa.me/?text="+
@@ -1414,32 +2426,26 @@ function shareInvitation(){
 
 }
 
-/* =========================
-   KONUM
-========================= */
-
 function openMap(){
 
- if(!currentInvitation) return;
+ if(!currentInvitation)return;
 
  const address =
   currentInvitation.address ||
   currentInvitation.venue ||
   "";
 
- if(!address) return;
+ if(address){
 
- window.open(
-  "https://www.google.com/maps/search/?api=1&query="+
-  encodeURIComponent(address),
-  "_blank"
- );
+  window.open(
+   "https://www.google.com/maps/search/?api=1&query="+
+   encodeURIComponent(address),
+   "_blank"
+  );
+
+ }
 
 }
-
-/* =========================
-   KOPYALA
-========================= */
 
 async function copyLink(url){
 
@@ -1447,9 +2453,10 @@ async function copyLink(url){
 
   await navigator.clipboard.writeText(url);
 
-  alert("Davetiye bağlantısı kopyalandı.");
+  toast("Bağlantı kopyalandı ✓");
 
- }catch{
+ }
+ catch{
 
   prompt(
    "Davetiye bağlantınız:",
@@ -1459,10 +2466,6 @@ async function copyLink(url){
  }
 
 }
-
-/* =========================
-   BAŞLAT
-========================= */
 
 loadInvitation();
 
