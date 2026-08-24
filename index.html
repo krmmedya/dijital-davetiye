@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dijital Davetiye | Hayalindeki Davetiye</title>
+
+<meta name="description" content="Modern ve şık dijital davetiyeni dakikalar içinde oluştur.">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#faf8f5;
+    color:#292522;
+}
+
+button{
+    font-family:inherit;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(250,248,245,.94);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid #eee7df;
+}
+
+.navbar{
+    max-width:1200px;
+    margin:auto;
+    height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 24px;
+}
+
+.logo{
+    font-family:Georgia,serif;
+    font-size:25px;
+    font-weight:bold;
+    color:#302820;
+}
+
+.logo span{
+    color:#b58b5c;
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+}
+
+.nav-links a{
+    color:#4c453e;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.nav-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.btn{
+    border:0;
+    border-radius:30px;
+    padding:13px 22px;
+    cursor:pointer;
+    font-size:14px;
+    transition:.25s;
+}
+
+.btn-primary{
+    background:#302820;
+    color:white;
+}
+
+.btn-primary:hover{
+    background:#514238;
+    transform:translateY(-2px);
+}
+
+.btn-light{
+    background:#eee7df;
+    color:#302820;
+}
+
+.btn-light:hover{
+    background:#e2d8cc;
+}
+
+.hero{
+    min-height:650px;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 80% 20%,rgba(181,139,92,.18),transparent 30%),
+        linear-gradient(135deg,#faf8f5,#f1e9df);
+}
+
+.hero-content{
+    width:1200px;
+    max-width:100%;
+    margin:auto;
+    padding:80px 24px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.hero h1{
+    font-family:Georgia,serif;
+    font-size:64px;
+    line-height:1.05;
+    font-weight:normal;
+    margin-bottom:25px;
+}
+
+.hero h1 span{
+    color:#b58b5c;
+    font-style:italic;
+}
+
+.hero p{
+    color:#6b625a;
+    font-size:18px;
+    line-height:1.7;
+    max-width:550px;
+    margin-bottom:32px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.hero-note{
+    margin-top:20px;
+    color:#82786f;
+    font-size:13px;
+}
+
+.invitation-preview{
+    position:relative;
+    width:340px;
+    height:460px;
+    margin:auto;
+    border-radius:180px 180px 18px 18px;
+    background:linear-gradient(145deg,#e7d5bf,#fffaf4);
+    box-shadow:0 35px 70px rgba(64,47,32,.18);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+.invitation-preview:before{
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    border:1px solid rgba(181,139,92,.45);
+    border-radius:50%;
+}
+
+.preview-inner{
+    position:relative;
+    z-index:2;
+}
+
+.preview-small{
+    font-size:12px;
+    letter-spacing:4px;
+    color:#9b7652;
+    margin-bottom:18px;
+}
+
+.preview-title{
+    font-family:Georgia,serif;
+    font-size:44px;
+    color:#3a3028;
+}
+
+.preview-date{
+    margin-top:20px;
+    color:#75675a;
+}
+
+section{
+    padding:90px 24px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-heading .eyebrow{
+    color:#b58b5c;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:12px;
+    margin-bottom:12px;
+}
+
+.section-heading h2{
+    font-family:Georgia,serif;
+    font-size:42px;
+    font-weight:normal;
+    margin-bottom:12px;
+}
+
+.section-heading p{
+    color:#756d65;
+}
+
+.categories{
+    background:white;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:15px;
+}
+
+.category{
+    padding:28px 15px;
+    border:1px solid #eee7df;
+    border-radius:18px;
+    text-align:center;
+    cursor:pointer;
+    transition:.25s;
+    background:#fff;
+}
+
+.category:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 30px rgba(50,40,30,.08);
+}
+
+.category-icon{
+    font-size:30px;
+    margin-bottom:12px;
+}
+
+.category strong{
+    display:block;
+    font-size:14px;
+}
+
+.templates{
+    background:#faf8f5;
+}
+
+.template-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+}
+
+.template-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid #eee7df;
+    transition:.3s;
+}
+
+.template-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 45px rgba(48,40,32,.12);
+}
+
+.template-image{
+    height:330px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    text-align:center;
+}
+
+.template-image.one{
+    background:linear-gradient(135deg,#f0ded4,#fff8f2);
+}
+
+.template-image.two{
+    background:linear-gradient(135deg,#dfe5d6,#f7f5eb);
+}
+
+.template-image.three{
+    background:linear-gradient(135deg,#e6d8e8,#faf5fa);
+}
+
+.template-image.four{
+    background:linear-gradient(135deg,#ded0bc,#f9f1e6);
+}
+
+.template-image.five{
+    background:linear-gradient(135deg,#d6e3e8,#f7fbfc);
+}
+
+.template-image.six{
+    background:linear-gradient(135deg,#ead8cf,#fff8f4);
+}
+
+.card-design{
+    width:180px;
+    height:245px;
+    background:rgba(255,255,255,.75);
+    box-shadow:0 15px 30px rgba(40,30,20,.12);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    border-radius:100px 100px 8px 8px;
+}
+
+.card-design small{
+    font-size:8px;
+    letter-spacing:2px;
+    color:#8d745e;
+}
+
+.card-design strong{
+    font-family:Georgia,serif;
+    font-size:26px;
+    font-weight:normal;
+    margin:10px 0;
+}
+
+.card-design span{
+    font-size:9px;
+    color:#766b62;
+}
+
+.template-info{
+    padding:20px;
+}
+
+.template-info h3{
+    font-family:Georgia,serif;
+    font-size:22px;
+    margin-bottom:6px;
+}
+
+.template-info p{
+    color:#837970;
+    font-size:13px;
+    margin-bottom:16px;
+}
+
+.template-actions{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.use-template{
+    border:0;
+    background:#302820;
+    color:white;
+    padding:10px 16px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.features{
+    background:#302820;
+    color:white;
+}
+
+.features .section-heading p{
+    color:#c9c0b7;
+}
+
+.features .section-heading h2{
+    color:white;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.feature{
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.05);
+    border-radius:18px;
+    padding:28px 22px;
+}
+
+.feature-icon{
+    font-size:28px;
+    margin-bottom:18px;
+}
+
+.feature h3{
+    margin-bottom:9px;
+}
+
+.feature p{
+    color:#c9c0b7;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.cta{
+    background:linear-gradient(135deg,#eee3d6,#faf8f5);
+    text-align:center;
+}
+
+.cta h2{
+    font-family:Georgia,serif;
+    font-size:44px;
+    font-weight:normal;
+    margin-bottom:16px;
+}
+
+.cta p{
+    color:#756d65;
+    margin-bottom:25px;
+}
+
+footer{
+    background:#211c18;
+    color:#c9c0b7;
+    padding:50px 24px 25px;
+}
+
+.footer-inner{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.footer-brand{
+    max-width:350px;
+}
+
+.footer-brand h3{
+    font-family:Georgia,serif;
+    color:white;
+    font-size:25px;
+    margin-bottom:12px;
+}
+
+.footer-brand p{
+    font-size:13px;
+    line-height:1.7;
+}
+
+.footer-links{
+    display:flex;
+    gap:60px;
+}
+
+.footer-links h4{
+    color:white;
+    margin-bottom:15px;
+}
+
+.footer-links a{
+    display:block;
+    color:#c9c0b7;
+    text-decoration:none;
+    font-size:13px;
+    margin-bottom:9px;
+}
+
+.copyright{
+    max-width:1200px;
+    margin:40px auto 0;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.1);
+    font-size:12px;
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(20,16,12,.65);
+    backdrop-filter:blur(8px);
+    z-index:2000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-box{
+    width:100%;
+    max-width:650px;
+    max-height:90vh;
+    overflow:auto;
+    background:white;
+    border-radius:24px;
+    padding:30px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:20px;
+    top:15px;
+    border:0;
+    background:#f1ece6;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.modal-box h2{
+    font-family:Georgia,serif;
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.modal-box > p{
+    color:#776e66;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+.form-group label{
+    display:block;
+    font-size:12px;
+    margin-bottom:7px;
+    color:#5e554d;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    border:1px solid #e4ddd5;
+    border-radius:12px;
+    padding:13px;
+    font-size:14px;
+    outline:none;
+}
+
+.form-group textarea{
+    resize:vertical;
+    min-height:100px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    border-color:#b58b5c;
+}
+
+.mobile-menu{
+    display:none;
+    border:0;
+    background:none;
+    font-size:24px;
+}
+
+@media(max-width:900px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .mobile-menu{
+        display:block;
+    }
+
+    .nav-buttons{
+        display:none;
+    }
+
+    .hero-content{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .hero p{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .category-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .template-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .feature-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+
+    .navbar{
+        height:65px;
+    }
+
+    .hero{
+        min-height:auto;
+    }
+
+    .hero-content{
+        padding:65px 20px;
+    }
+
+    .hero h1{
+        font-size:43px;
+    }
+
+    .hero p{
+        font-size:15px;
+    }
+
+    .invitation-preview{
+        width:280px;
+        height:380px;
+    }
+
+    .preview-title{
+        font-size:35px;
+    }
+
+    section{
+        padding:65px 18px;
+    }
+
+    .section-heading h2{
+        font-size:34px;
+    }
+
+    .category-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .template-grid{
+        grid-template-columns:1fr;
+    }
+
+    .feature-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+
+    .footer-links{
+        gap:35px;
+    }
+
+    .cta h2{
+        font-size:35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <div class="logo">
+            Dijital<span>Davetiye</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#anasayfa">Ana Sayfa</a></li>
+            <li><a href="#sablonlar">Şablonlar</a></li>
+            <li><a href="#ozellikler">Özellikler</a></li>
+            <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+            <button class="btn btn-light" onclick="openCreator()">Giriş Yap</button>
+            <button class="btn btn-primary" onclick="openCreator()">Davetiye Oluştur</button>
+        </div>
+
+        <button class="mobile-menu">☰</button>
+
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="anasayfa">
+
+    <div class="hero-content">
+
+        <div>
+
+            <div class="hero-note">
+                ✦ Modern • Şık • Kişisel
+            </div>
+
+            <h1>
+                Özel gününüzü<br>
+                <span>unutulmaz</span> kılın.
+            </h1>
+
+            <p>
+                Hayalinizdeki dijital davetiyeyi seçin,
+                bilgilerinizi ekleyin ve sevdiklerinizle
+                saniyeler içinde paylaşın.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="btn btn-primary" onclick="scrollToTemplates()">
+                    Şablonları Keşfet →
+                </button>
+
+                <button class="btn btn-light" onclick="openCreator()">
+                    Davetiyemi Oluştur
+                </button>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="invitation-preview">
+
+                <div class="preview-inner">
+
+                    <div class="preview-small">
+                        DAVETLİSİNİZ
+                    </div>
+
+                    <div class="preview-title">
+                        Ahmet<br>&amp; Ayşe
+                    </div>
+
+                    <div class="preview-date">
+                        20.09.2026
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="categories">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="eyebrow">
+                Kategoriler
+            </div>
+
+            <h2>
+                Her özel güne bir davetiye
+            </h2>
+
+            <p>
+                Etkinliğinize uygun tasarımı kolayca bulun.
+            </p>
+
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category" onclick="filterTemplates('Düğün')">
+                <div class="category-icon">💍</div>
+                <strong>Düğün</strong>
+            </div>
+
+            <div class="category" onclick="filterTemplates('Nişan')">
+                <div class="category-icon">💖</div>
+                <strong>Nişan</strong>
+            </div>
+
+            <div class="category" onclick="filterTemplates('Kına')">
+                <div class="category-icon">🌹</div>
+                <strong>Kına</strong>
+            </div>
+
+            <div class="category" onclick="filterTemplates('Sünnet')">
+                <div class="category-icon">👑</div>
+                <strong>Sünnet</strong>
+            </div>
+
+            <div class="category" onclick="filterTemplates('Doğum Günü')">
+                <div class="category-icon">🎂</div>
+                <strong>Doğum Günü</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="templates" id="sablonlar">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="eyebrow">
+                Davetiye Şablonları
+            </div>
+
+            <h2>
+                Hayalindeki tasarımı seç
+            </h2>
+
+            <p>
+                Yeni şablonlar eklenmeye devam ediyor.
+            </p>
+
+        </div>
+
+        <div class="template-grid" id="templateGrid">
+
+            <div class="template-card" data-category="Düğün">
+
+                <div class="template-image one">
+
+                    <div class="card-design">
+                        <small>DAVETLİSİNİZ</small>
+                        <strong>Ahmet<br>&amp; Ayşe</strong>
+                        <span>20 Eylül 2026</span>
+                    </div>
+
+                </div>
+
+                <div class="template-info">
+
+                    <h3>Romantik Gül</h3>
+                    <p>Düğün • Zarif • Romantik</p>
+
+                    <div class="template-actions">
+                        <span>♡ Favori</span>
+                        <button class="use-template" onclick="openCreator('Romantik Gül')">
+                            Kullan
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="template-card" data-category="Düğün">
+
+                <div class="template-image two">
+
+                    <div class="card-design">
+                        <small>OUR WEDDING</small>
+                        <strong>Elif<br>&amp; Mert</strong>
+                        <span>Love Story</span>
+                    </div>
+
+                </div>
+
+                <div class="template-info">
+
+                    <h3>Botanik</h3>
+                    <p>Düğün • Doğal • Sade</p>
+
+                    <div class="template-actions">
+                        <span>♡ Favori</span>
+                        <button class="use-template" onclick="openCreator('Botanik')">
+                            Kullan
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="template-card" data-category="Nişan">
+
+                <div class="template-image three">
+
+                    <div class="card-design">
+                        <small>ENGAGEMENT</small>
+                        <strong>Zeynep<br>&amp; Can</strong>
+                        <span>Birlikte...</span>
+                    </div>
+
+                </div>
+
+                <div class="template-info">
+
+                    <h3>Lavanta</h3>
+                    <p>Nişan • Modern • Zarif</p>
+
+                    <div class="template-actions">
+                        <span>♡ Favori</span>
+                        <button class="use-template" onclick="openCreator('Lavanta')">
+                            Kullan
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="template-card" data-category="Kına">
+
+                <div class="template-image four">
+
+                    <div class="card-design">
+                        <small>KINA GECESİ</small>
+                        <strong>Gelin<br>Gecesi</strong>
+                        <span>Hoş Geldiniz</span>
+                    </div>
+
+                </div>
+
+                <div class="template-info">
+
+                    <h3>Osmanlı</h3>
+                    <p>Kına • Geleneksel • Şık</p>
+
+                    <div class="template-actions">
+                        <span>♡ Favori</span>
+                        <button class="use-template" onclick="openCreator('Osmanlı')">
+                            Kullan
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="template-card" data-category="Sünnet">
+
+                <div class="template-image five">
+
+                    <div class="card-design">
+                        <small>SÜNNET DÜĞÜNÜ</small>
+                        <strong>Emir</strong>
+                        <span>Prensimizin özel günü</span>
+                    </div>
+
+                </div>
+
+                <div class="template-info">
+
+                    <h3>Prens</h3>
+                    <p>Sünnet • Çocuk • Eğlenceli</p>
+
+                    <div class="template-actions">
+                        <span>♡ Favori</span>
+                        <button class="use-template" onclick="openCreator('Prens')">
+                            Kullan
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="template-card" data-category="Doğum Günü">
+
+                <div class="template-image six">
+
+                    <div class="card-design">
+                        <small>BIRTHDAY PARTY</small>
+                        <strong>Deniz</strong>
+                        <span>Yeni yaşımı kutluyoruz</span>
+                    </div>
+
+                </div>
+
+                <div class="template-info">
+
+                    <h3>Rose Party</h3>
+                    <p>Doğum Günü • Eğlenceli • Modern</p>
+
+                    <div class="template-actions">
+                        <span>♡ Favori</span>
+                        <button class="use-template" onclick="openCreator('Rose Party')">
+                            Kullan
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="features" id="ozellikler">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="eyebrow">
+                Özellikler
+            </div>
+
+            <h2>
+                Sadece bir davetiye değil
+            </h2>
+
+            <p>
+                Özel gününüz için ihtiyaç duyabileceğiniz her şeyi tek yerde toplayacağız.
+            </p>
+
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature">
+                <div class="feature-icon">✨</div>
+                <h3>Şık Tasarımlar</h3>
+                <p>Modern ve farklı tarzlarda hazırlanmış davetiye şablonları.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <h3>Mobil Uyumlu</h3>
+                <p>Davetiyeniz telefon, tablet ve bilgisayarda kusursuz görüntülenir.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🔗</div>
+                <h3>Özel Link</h3>
+                <p>Oluşturduğunuz davetiyeye özel bir bağlantı ile paylaşım yapabilirsiniz.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">💌</div>
+                <h3>Kolay Paylaşım</h3>
+                <p>Davetiyenizi WhatsApp ve sosyal medya üzerinden kolayca paylaşın.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="cta">
+
+    <div class="container">
+
+        <h2>
+            Davetiyenizi şimdi oluşturmaya başlayın.
+        </h2>
+
+        <p>
+            Şablonunuzu seçin, bilgilerinizi girin ve özel davetiyenizi hazırlayın.
+        </p>
+
+        <button class="btn btn-primary" onclick="openCreator()">
+            Davetiye Oluştur →
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer id="iletisim">
+
+    <div class="footer-inner">
+
+        <div class="footer-brand">
+
+            <h3>
+                Dijital<span style="color:#b58b5c">Davetiye</span>
+            </h3>
+
+            <p>
+                Özel günlerinizi dijital dünyada
+                daha şık, daha kolay ve daha unutulmaz
+                hale getiriyoruz.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <div>
+                <h4>Keşfet</h4>
+                <a href="#anasayfa">Ana Sayfa</a>
+                <a href="#sablonlar">Şablonlar</a>
+                <a href="#ozellikler">Özellikler</a>
+            </div>
+
+            <div>
+                <h4>Destek</h4>
+                <a href="#">Sık Sorulan Sorular</a>
+                <a href="#">İletişim</a>
+                <a href="#">Gizlilik</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Dijital Davetiye. Tüm hakları saklıdır.
+    </div>
+
+</footer>
+
+
+<div class="modal" id="creatorModal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="closeCreator()">×</button>
+
+        <h2>Daviyeteni Oluştur</h2>
+
+        <p>
+            Bilgilerinizi girin. Davetiye oluşturma sisteminin ilk sürümünü burada başlatıyoruz.
+        </p>
+
+        <form id="invitationForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Birinci İsim</label>
+                    <input type="text" id="name1" placeholder="Ahmet">
+                </div>
+
+                <div class="form-group">
+                    <label>İkinci İsim</label>
+                    <input type="text" id="name2" placeholder="Ayşe">
+                </div>
+
+                <div class="form-group">
+                    <label>Tarih</label>
+                    <input type="date" id="eventDate">
+                </div>
+
+                <div class="form-group">
+                    <label>Saat</label>
+                    <input type="time" id="eventTime">
+                </div>
+
+                <div class="form-group full">
+                    <label>Mekân</label>
+                    <input type="text" id="venue" placeholder="Örnek Davet Salonu">
+                </div>
+
+                <div class="form-group full">
+                    <label>Adres</label>
+                    <input type="text" id="address" placeholder="Etkinlik adresi">
+                </div>
+
+                <div class="form-group full">
+                    <label>Özel Mesaj</label>
+                    <textarea id="message" placeholder="Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız..."></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px;">
+                Davetiyeyi Oluştur
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function scrollToTemplates(){
+    document.getElementById("sablonlar").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+function openCreator(template){
+
+    document.getElementById("creatorModal").classList.add("active");
+
+    if(template){
+        document.querySelector("#creatorModal h2").innerHTML =
+            template + " şablonunu oluştur";
+    }else{
+        document.querySelector("#creatorModal h2").innerHTML =
+            "Davetiyeni Oluştur";
+    }
+}
+
+function closeCreator(){
+
+    document.getElementById("creatorModal").classList.remove("active");
+
+}
+
+document.getElementById("creatorModal").addEventListener("click",function(e){
+
+    if(e.target === this){
+        closeCreator();
+    }
+
+});
+
+
+function filterTemplates(category){
+
+    const cards = document.querySelectorAll(".template-card");
+
+    cards.forEach(card => {
+
+        if(category === "Tümü" ||
+           card.dataset.category === category){
+
+            card.style.display = "block";
+
+        }else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    scrollToTemplates();
+}
+
+
+document.getElementById("invitationForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const name1 =
+        document.getElementById("name1").value || "İsim";
+
+    const name2 =
+        document.getElementById("name2").value || "İsim";
+
+    const date =
+        document.getElementById("eventDate").value;
+
+    const time =
+        document.getElementById("eventTime").value;
+
+    const venue =
+        document.getElementById("venue").value || "Etkinlik Mekânı";
+
+    const address =
+        document.getElementById("address").value || "";
+
+    const message =
+        document.getElementById("message").value || "";
+
+    const invitation = {
+
+        name1,
+        name2,
+        date,
+        time,
+        venue,
+        address,
+        message,
+        createdAt:new Date().toISOString()
+
+    };
+
+    localStorage.setItem(
+        "digitalInvitation",
+        JSON.stringify(invitation)
+    );
+
+    alert(
+        "Davetiye bilgileriniz kaydedildi!\\n\\n" +
+        name1 + " & " + name2 +
+        "\\n\\nBir sonraki aşamada bu bilgileri gerçek davetiye sayfasına bağlayacağız."
+    );
+
+    closeCreator();
+
+});
+
+
+window.addEventListener("keydown",function(e){
+
+    if(e.key === "Escape"){
+        closeCreator();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
